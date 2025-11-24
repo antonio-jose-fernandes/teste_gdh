@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tela de Login</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0e0e4, #dbd9df);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      background-color: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .login-container h1 {
+      font-size: 24px;
+      margin-bottom: 25px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 40px 12px 40px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+    }
+
+    .input-group .icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6b7280;
+      width: 20px;
+      height: 20px;
+    }
+
+    .login-btn {
+      background-color: #4f46e5;
+      color: #fff;
+      font-size: 16px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      width: 100%;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .login-btn:hover {
+      background-color: #4338ca;
+    }
+
+    .extra-links {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .extra-links a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    .error {
+      color: #ef4444;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h1><i data-lucide="lock"></i> Acesso ao Sistema</h1>
+    <form id="loginForm">
+      <div class="input-group" title="Usuário: gestor ou membro">
+        <i data-lucide="user" class="icon"></i>
+        <input type="text" id="usuario" placeholder="Usuário" required >       
+      </div>
+      <div class="input-group" title="senha: 1234 ou abcd">
+        <i data-lucide="key" class="icon"></i>
+        <input type="password" id="senha" placeholder="Senha" required>
+      </div>
+      <button type="submit" class="login-btn">Entrar</button>
+    </form>
+    <div class="error" id="erro"></div>
+    <div class="extra-links">
+      <p><a href="user_membro/dashboard.html">Esqueci minha senha</a></p>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Função de login
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // Evita envio padrão do formulário
+
+      const usuario = document.getElementById("usuario").value.trim().toLowerCase();
+      const senha = document.getElementById("senha").value.trim();
+      const erro = document.getElementById("erro");
+
+      // Simulação de credenciais (exemplo)
+      const gestor = { user: "gestor", pass: "1234" };
+      const membro = { user: "membro", pass: "abcd" };
+
+      if (usuario === gestor.user && senha === gestor.pass) {
+        window.location.href = "dashboard.html"; // Redireciona gestor
+      } 
+      else if (usuario === membro.user && senha === membro.pass) {
+        window.location.href = "user_membro/dashboard.html"; // Redireciona membro
+      } 
+      else {
+        erro.textContent = "Usuário ou senha incorretos!";
+      }
+    });
+  </script>
+
+</body>
+</html>

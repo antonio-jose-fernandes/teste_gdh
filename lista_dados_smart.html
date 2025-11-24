@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profissionais Conectados - GDH</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      display: flex;
+    }
+
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    .container {
+      flex: 1;
+      padding: 40px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #6479f2;
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #f3f4ff;
+    }
+
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-edit {
+      background: #4f46e5;
+      color: white;
+      margin-right: 6px;
+    }
+
+    .btn-delete {
+      background: #e11d48;
+      color: white;
+    }
+
+    .add-btn {
+      background: #10b981;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .add-btn:hover {
+      background: #0ea371;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .status i {
+      margin-right: 6px;
+    }
+
+    .online {
+      color: #16a34a; /* verde */
+    }
+
+    .offline {
+      color: #dc2626; /* vermelho */
+    }
+  
+  </style>
+</head>
+<body class="bg-gray-50 p-8">
+
+  <div class="flex min-h-screen">
+    <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+      style="border:none; overflow:hidden; scrollbar-width: none; margin:32px;"
+      scrolling="no"
+    ></iframe>
+  </div>
+
+  <div class="container">
+    <h2 class="mb-4">Profissionais Conectados</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Cargo</th>
+          <th>Setor</th>
+          <th>Smartwatches ID</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <br>
+     <a href="coleta_dados.html" class="voltar-btn">← Voltar</a>
+  </div>
+
+  <script>
+    // Exemplos iniciais
+    const exemplosIniciais = [
+      { nome: "Dra. Ana Silva", cargo: "Médico Emergencista", equipe: "Emergência", sensor: "ID-SMARTWATCH-001" },
+      { nome: "Dr. João Souza", cargo: "Cirurgião do Trauma", equipe: "Centro Cirúrgico", sensor: "ID-SMARTWATCH-002" },
+      { nome: "Enf. Maria Costa", cargo: "Enfermeira de Emergência", equipe: "UTI", sensor: "ID-SMARTWATCH-003" },
+      { nome: "Tec. Enf. Carlos Lima", cargo: "Técnico de Enfermagem", equipe: "Reabilitação", sensor: "ID-SMARTWATCH-004" }
+    ];
+
+    // Inicializa localStorage se vazio
+    if (!localStorage.getItem("profissionais")) {
+      localStorage.setItem("profissionais", JSON.stringify(exemplosIniciais));
+    }
+
+    // Simula se está online (poderia ser baseado em dados reais)
+    function verificarConexao(sensorID) {
+      // Exemplo: aleatório (simulando status)
+      return Math.random() > 0.5; // 50% de chance de estar online
+    }
+
+    function carregarProfissionais() {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+      const profissionais = JSON.parse(localStorage.getItem("profissionais")) || [];
+
+      profissionais.forEach((prof, index) => {
+        const conectado = verificarConexao(prof.sensor);
+        const statusHTML = conectado
+          ? `<span class="status online"><i class="bi bi-circle-fill"></i> Conectado</span>`
+          : `<span class="status offline"><i class="bi bi-circle"></i> Desconectado</span>`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${prof.nome}</td>
+          <td>${prof.cargo}</td>
+          <td>${prof.equipe}</td>
+          <td>${prof.sensor}</td>
+          <td>${statusHTML}</td>
+        
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function editar(index) {
+      localStorage.setItem("editIndex", index);
+      window.location.href = "cad_pessoa.html";
+    }
+
+    function excluir(index) {
+      if (confirm("Deseja realmente excluir este profissional?")) {
+        const profissionais = JSON.parse(localStorage.getItem("profissionais")) || [];
+        profissionais.splice(index, 1);
+        localStorage.setItem("profissionais", JSON.stringify(profissionais));
+        carregarProfissionais();
+      }
+    }
+
+    carregarProfissionais();
+  </script>
+</body>
+</html>

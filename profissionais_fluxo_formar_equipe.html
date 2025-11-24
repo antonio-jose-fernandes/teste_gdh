@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formar Fluxo</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      padding: 30px 40px 100px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .equipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .equipe-card {
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 15px;
+      background-color: #f9fafb;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .equipe-card:hover {
+      border-color: #60a5fa;
+      background-color: #f3f4f6;
+    }
+
+    .equipe-card.selected {
+      border-color: #2563eb;
+      background-color: #e0e7ff;
+    }
+
+    h3 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #1e3a8a;
+    }
+
+    .profissionais-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .profissional-card {
+      background-color: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      border: 1px solid #e5e7eb;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .profissional-card img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin-bottom: 8px;
+      object-fit: cover;
+    }
+
+    .profissional-card h4 {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #1f2937;
+      margin-bottom: 2px;
+    }
+
+    .profissional-card p {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 5px;
+    }
+
+    .competencias span {
+      display: inline-block;
+      background-color: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      font-size: 0.65rem;
+      margin: 1px;
+    }
+
+  
+
+    canvas {
+  width: 100% !important;
+  height: auto !important; /* deixe automático para manter proporção */
+  max-height: 400px; /* aumenta a altura */
+}
+
+
+    #confirmarBtn {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background-color: #4f46e5;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+     #btnequipe {
+      bottom: 20px;
+      background-color: #4f46e5;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+    
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+
+    #confirmarBtn:hover {
+      background-color: #4338ca;
+      transform: scale(1.05);
+    }
+
+    .voltar-btn {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #4f46e5;
+      font-weight: 600;
+    }
+
+    .voltar-btn:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <iframe src="menu.html" scrolling="no" style="border:none; overflow:hidden; margin:32px;"></iframe>
+
+  <div class="main-content">
+    <div class="container">
+      <h2>Formar Fluxo de Trabalho - Melhores resultados</h2>
+
+      <div class="equipes-grid" id="equipesContainer">
+
+        
+      </div>
+
+      <a href="" onclick="voltar()" class="voltar-btn">← Voltar</a>
+      <button id="confirmarBtn">Confirmar Equipe</button>
+    </div>
+  </div>
+
+  <script>
+
+   function voltar(){
+    alert('sadf')
+          // Abre a nova tela, passando o nome via parâmetro de URL
+           // Pega o nome do cenário
+      const cenarioNome = selected.parentElement.querySelector('h3').textContent.trim();
+        window.location.href = `profissionais_fluxo.html?cenario=${encodeURIComponent(cenarioNome)}`;
+    }
+    // Profissionais base com dados simulados
+    const profissionaisBase = [
+      { nome: "Ana Silva", cargo: "Médico emergencista", img: "https://randomuser.me/api/portraits/women/44.jpg", competencias: ["Diagnóstico","Comunicação","Liderança"] },
+      { nome: "João Souza", cargo: "Cirurgião do trauma", img: "https://randomuser.me/api/portraits/men/32.jpg", competencias: ["Precisão","Planejamento","Comunicação"] },
+      { nome: "Maria Costa", cargo: "Enfermeiro de emergência", img: "https://randomuser.me/api/portraits/women/65.jpg", competencias: ["Atenção","Organização","Empatia"] },
+      { nome: "Carlos Lima", cargo: "Técnico de enfermagem", img: "https://randomuser.me/api/portraits/men/76.jpg", competencias: ["Assistência","Comunicação","Responsabilidade"] },
+    ];
+
+      const profissionaisBase2 = [
+      { nome: "Maria Aline", cargo: "Médico emergencista", img: "https://randomuser.me/api/portraits/women/33.jpg", competencias: ["Diagnóstico","Comunicação","Liderança"] },
+      { nome: "João Souza", cargo: "Cirurgião do trauma", img: "https://randomuser.me/api/portraits/men/32.jpg", competencias: ["Precisão","Planejamento","Comunicação"] },
+      { nome: "Maria Costa", cargo: "Enfermeiro de emergência", img: "https://randomuser.me/api/portraits/women/65.jpg", competencias: ["Atenção","Organização","Empatia"] },
+      { nome: "Carlos Lima", cargo: "Técnico de enfermagem", img: "https://randomuser.me/api/portraits/men/76.jpg", competencias: ["Assistência","Comunicação","Responsabilidade"] },
+    ];
+
+      const profissionaisBase3 = [
+      { nome: "Ana Silva", cargo: "Médico emergencista", img: "https://randomuser.me/api/portraits/women/44.jpg", competencias: ["Diagnóstico","Comunicação","Liderança"] },
+      { nome: "João Souza", cargo: "Cirurgião do trauma", img: "https://randomuser.me/api/portraits/men/32.jpg", competencias: ["Precisão","Planejamento","Comunicação"] },
+      { nome: "Juliana Alves", cargo: "Enfermeiro de emergência", img: "https://randomuser.me/api/portraits/women/78.jpg", competencias: ["Atenção","Organização","Empatia"] },
+      { nome: "Antônio Neto", cargo: "Técnico de enfermagem", img: "https://randomuser.me/api/portraits/men/79.jpg", competencias: ["Assistência","Comunicação","Responsabilidade"] },
+    ];
+
+    const equipes = [
+      { nome: "Equipe 1", membros: profissionaisBase },
+      { nome: "Equipe 2", membros:  profissionaisBase2 },
+      { nome: "Equipe 3", membros:  profissionaisBase3 },     
+    ];
+
+    // Métricas simuladas para gráfico por equipe
+    const metricas = equipes.map(equipe => equipe.membros.map(() => ({
+      tecnica: Math.floor(Math.random() * 40) + 60,
+      compatibilidade: Math.floor(Math.random() * 40) + 50,
+      desempenho: Math.floor(Math.random() * 30) + 70
+    })));
+
+    const container = document.getElementById("equipesContainer");
+
+    equipes.forEach((equipe, i) => {
+      const card = document.createElement("div");
+      card.classList.add("equipe-card");
+
+      // Cards dos profissionais
+      const profsHTML = equipe.membros.map(p => `
+        <div class="profissional-card">
+          <img src="${p.img}" alt="${p.nome}">
+          <h4>${p.nome}</h4>
+          <p>${p.cargo}</p>
+          <div class="competencias">
+            ${p.competencias.map(c => `<span>${c}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      card.innerHTML = `
+        <h3>${equipe.nome}</h3>
+        <div class="profissionais-grid">${profsHTML}</div>
+        <canvas id="graficoEquipe${i}"></canvas>
+        <p>Dados por equipe<p>
+        <canvas id="graficoGeral${i}"></canvas>
+        <br>
+         <a id="btnequipe" href="Simulador_de_equipe.html">Visualizar parâmetros</a>
+      `;
+
+      card.addEventListener("click", () => selecionarEquipe(i));
+      container.appendChild(card);
+
+      // Gráfico com barras agrupadas por profissional
+      const labels = equipe.membros.map(p => p.nome);
+      const dataTecnica = metricas[i].map(m => m.tecnica);
+      const dataCompatibilidade = metricas[i].map(m => m.compatibilidade);
+      const dataDesempenho = metricas[i].map(m => m.desempenho);
+
+      new Chart(document.getElementById(`graficoEquipe${i}`), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: 'Competência Técnica', data: dataTecnica, backgroundColor: '#6366f1' },
+            { label: 'Compatibilidade', data: dataCompatibilidade, backgroundColor: '#60a5fa' },
+            { label: 'Previsão de Desempenho', data: dataDesempenho, backgroundColor: '#34d399' }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'top' } },
+          scales: { y: { beginAtZero: true, max: 100 } }
+        }
+      });
+
+
+      
+
+      // Calcula médias de cada equipe
+        const mediaTecnica = dataTecnica.reduce((a,b)=>a+b,0) / dataTecnica.length;
+        const mediaCompat = dataCompatibilidade.reduce((a,b)=>a+b,0) / dataCompatibilidade.length;
+        const mediaDesemp = dataDesempenho.reduce((a,b)=>a+b,0) / dataDesempenho.length;
+
+        // Gráfico geral (médias da equipe)
+        new Chart(document.getElementById(`graficoGeral${i}`), {
+          type: 'bar',
+          data: {
+            labels: ['Competência Técnica', 'Compatibilidade', 'Previsão de Desempenho'],
+            datasets: [{
+              label: equipe.nome,
+              data: [mediaTecnica, mediaCompat, mediaDesemp],
+              backgroundColor: ['#6366f1', '#60a5fa', '#34d399']
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              title: {
+                display: true,
+                text: 'Desempenho Geral da Equipe'
+              }
+            },
+            scales: {
+              y: { beginAtZero: true, max: 100 },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+
+});
+
+
+
+    let equipeSelecionada = null;
+
+    function selecionarEquipe(index) {
+      equipeSelecionada = index;
+      document.querySelectorAll(".equipe-card").forEach((c, i) => {
+        c.classList.toggle("selected", i === index);
+      });
+    }
+
+    document.getElementById("confirmarBtn").addEventListener("click", () => {
+      if (equipeSelecionada === null) {
+        alert("Selecione uma equipe antes de confirmar!");
+      } else {
+        const eq = equipes[equipeSelecionada];
+        alert(`✅ ${eq.nome} selecionada!\nMembros: ${eq.membros.map(p=>p.nome).join(", ")}`);
+         // Abre a nova tela, passando o nome via parâmetro de URL
+        window.location.href = `dashboard.html`;
+      }
+    });
+  </script>
+</body>
+</html>

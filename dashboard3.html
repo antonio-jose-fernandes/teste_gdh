@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Composição de Equipes - Setor da Saúde</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex; /* cria layout lateral */
+    }
+     /* Remove barra de rolagem interna do iframe */
+    iframe {
+       width: 240px; /* largura do menu */
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 p-8">
+
+   <div class="flex min-h-screen">
+    <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+     style="border:none; overflow:hidden; scrollbar-width: none; "
+  scrolling="no"
+    ></iframe>
+<div class="flex-1 p-8 overflow-y-auto">
+
+
+
+
+  
+  <h1 class="text-2xl font-semibold mb-6 text-gray-800 flex items-center gap-2">
+    <i data-lucide="activity" class="w-6 h-6 text-blue-600"></i>
+    Dashboard de Composição de Equipes - Setor da Saúde
+  </h1>
+
+  <!-- Cards principais -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white p-5 rounded-xl shadow-sm border">
+      <div class="flex items-center gap-2 mb-1">
+        <i data-lucide="users" class="w-4 h-4 text-blue-600"></i>
+        <h2 class="text-sm text-gray-500">Compatibilidade</h2>
+      </div>
+      <p class="text-3xl font-semibold text-gray-800">92%</p>
+      <p class="text-sm text-gray-600 mt-1">Alta sinergia e cooperação entre membros.</p>
+    </div>
+
+    <div class="bg-white p-5 rounded-xl shadow-sm border">
+      <div class="flex items-center gap-2 mb-1">
+        <i data-lucide="check-circle" class="w-4 h-4 text-green-600"></i>
+        <h2 class="text-sm text-gray-500">Cobertura de Competências</h2>
+      </div>
+      <p class="text-3xl font-semibold text-gray-800">100%</p>
+      <p class="text-sm text-gray-600 mt-1">Todas as habilidades essenciais cobertas.</p>
+    </div>
+
+    <div class="bg-white p-5 rounded-xl shadow-sm border">
+      <div class="flex items-center gap-2 mb-1">
+        <i data-lucide="shield" class="w-4 h-4 text-red-500"></i>
+        <h2 class="text-sm text-gray-500">Riscos Potenciais</h2>
+      </div>
+      <p class="text-3xl font-semibold text-gray-800">Baixo</p>
+      <p class="text-sm text-gray-600 mt-1">Minimizado risco de conflitos ou desgaste.</p>
+    </div>
+
+    <div class="bg-white p-5 rounded-xl shadow-sm border">
+      <div class="flex items-center gap-2 mb-1">
+        <i data-lucide="trending-up" class="w-4 h-4 text-indigo-600"></i>
+        <h2 class="text-sm text-gray-500">Previsão de Desempenho</h2>
+      </div>
+      <p class="text-3xl font-semibold text-gray-800">+15%</p>
+      <p class="text-sm text-gray-600 mt-1">Aumento esperado na eficiência operacional.</p>
+    </div>
+  </div>
+
+  <!-- Abas -->
+  <div class="flex border-b border-gray-200 mb-6">
+    <button class="px-4 py-2 text-sm font-medium text-blue-600 border-b-2 border-blue-600 focus:outline-none flex items-center gap-1">
+      <i data-lucide="award" class="w-4 h-4"></i> Competências
+    </button>
+    <button class="px-4 py-2 text-sm text-gray-500 ml-2 hover:text-gray-700 flex items-center gap-1">
+      <i data-lucide="users-2" class="w-4 h-4"></i> Diversidade
+    </button>
+    <button class="px-4 py-2 text-sm text-gray-500 ml-2 hover:text-gray-700 flex items-center gap-1">
+      <i data-lucide="network" class="w-4 h-4"></i> Rede de Colaboração
+    </button>
+  </div>
+
+  <!-- Gráfico -->
+  <div class="bg-white p-6 rounded-xl shadow-sm border mb-8">
+    <h3 class="text-base font-medium text-gray-800 mb-4 flex items-center gap-2">
+      <i data-lucide="bar-chart-2" class="w-5 h-5 text-blue-600"></i>
+      Distribuição de Competências
+    </h3>
+    <canvas id="chartCompetencias" height="100"></canvas>
+  </div>
+
+  <!-- Membros sugeridos -->
+  <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+    <i data-lucide="user-check" class="w-5 h-5 text-blue-600"></i>
+    Membros de Equipe Sugeridos
+  </h3>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <!-- Card 1 -->
+    <div class="bg-white p-5 rounded-xl shadow-sm border text-center">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dra. Ana Silva" class="w-16 h-16 rounded-full mx-auto mb-3">
+      <h4 class="font-semibold text-gray-800">Dra. Ana Silva</h4>
+      <p class="text-sm text-gray-500 mb-2">Médica Cardiologista</p>
+      <div class="flex flex-wrap justify-center gap-1 text-xs">
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Diagnóstico</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Comunicação</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Liderança</span>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="bg-white p-5 rounded-xl shadow-sm border text-center">
+      <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Enf. Carlos Mendes" class="w-16 h-16 rounded-full mx-auto mb-3">
+      <h4 class="font-semibold text-gray-800">Enf. Carlos Mendes</h4>
+      <p class="text-sm text-gray-500 mb-2">Enfermeiro Chefe</p>
+      <div class="flex flex-wrap justify-center gap-1 text-xs">
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Gestão de Equipes</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Primeiros Socorros</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Atendimento</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="bg-white p-5 rounded-xl shadow-sm border text-center">
+      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Téc. Juliana Costa" class="w-16 h-16 rounded-full mx-auto mb-3">
+      <h4 class="font-semibold text-gray-800">Téc. Juliana Costa</h4>
+      <p class="text-sm text-gray-500 mb-2">Técnica de Radiologia</p>
+      <div class="flex flex-wrap justify-center gap-1 text-xs">
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Tecnologia</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Análise de Imagem</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Organização</span>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="bg-white p-5 rounded-xl shadow-sm border text-center">
+      <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Dr. Pedro Oliveira" class="w-16 h-16 rounded-full mx-auto mb-3">
+      <h4 class="font-semibold text-gray-800">Dr. Pedro Oliveira</h4>
+      <p class="text-sm text-gray-500 mb-2">Médico Pediatra</p>
+      <div class="flex flex-wrap justify-center gap-1 text-xs">
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Cuidado Infantil</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Empatia</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Resolução de Problemas</span>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="bg-white p-5 rounded-xl shadow-sm border text-center">
+      <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Enf. Sofia Ramos" class="w-16 h-16 rounded-full mx-auto mb-3">
+      <h4 class="font-semibold text-gray-800">Enf. Sofia Ramos</h4>
+      <p class="text-sm text-gray-500 mb-2">Enfermeira Pediátrica</p>
+      <div class="flex flex-wrap justify-center gap-1 text-xs">
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Acolhimento</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Procedimentos</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Monitoramento</span>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="bg-white p-5 rounded-xl shadow-sm border text-center">
+      <img src="https://randomuser.me/api/portraits/men/49.jpg" alt="Téc. Gabriel Lopes" class="w-16 h-16 rounded-full mx-auto mb-3">
+      <h4 class="font-semibold text-gray-800">Téc. Gabriel Lopes</h4>
+      <p class="text-sm text-gray-500 mb-2">Técnico de Laboratório</p>
+      <div class="flex flex-wrap justify-center gap-1 text-xs">
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Análise</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Precisão</span>
+        <span class="bg-gray-100 px-2 py-1 rounded-full">Segurança</span>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  
+  <script>
+    lucide.createIcons();
+
+    const ctx = document.getElementById('chartCompetencias').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Tomada de Decisão', 'Comunicação', 'Técnica', 'Colaboração', 'Trabalho em Equipe'],
+        datasets: [{
+          label: 'Nível de Competência (%)',
+          data: [90, 85, 95, 80, 88],
+          borderWidth: 1,
+          backgroundColor: 'rgba(37, 99, 235, 0.4)',
+          borderColor: 'rgba(37, 99, 235, 1)',
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { stepSize: 20 }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Painel de Feedback e Ações</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<style>
+
+     body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex; /* cria layout lateral */
+    }
+
+    /* IFRAME DO MENU */
+    iframe {
+      width: 240px; /* largura do menu */
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+</style>
+
+   
+<body class="bg-gray-50 p-6 font-[Inter]">
+ <!-- Menu lateral -->
+   <div class="flex min-h-screen">
+    <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+     style="border:none; overflow:hidden; scrollbar-width: none; margin:32px;"
+  scrolling="no"
+    ></iframe>
+    </div>
+<div class="flex-1 p-8 overflow-y-auto">
+
+ 
+  <!-- Cabeçalho -->
+  <div class="bg-white rounded-lg shadow p-4 border mb-6">
+    <h1 class="text-lg font-bold text-black-700 flex items-center gap-2">
+      <i data-lucide="activity" class="w-5 h-5 text-black-700"></i>
+      Painel de Feedback, Insights e Ações para a Equipe
+    </h1>
+  </div>
+
+  <!-- Painel de métricas -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <!-- Desempenho da equipe -->
+    <div class="bg-white rounded-lg shadow p-4 border">
+      <div class="flex justify-between items-center mb-2">
+        <h2 class="font-semibold text-blue-600 flex items-center gap-2">
+          <i data-lucide="line-chart" class="w-5 h-5 text-blue-600"></i>
+          Desempenho da Equipe (Métricas Reais)
+        </h2>
+      </div>
+      <canvas id="desempenhoChart"></canvas>
+    </div>
+
+    <!-- Clima organizacional -->
+    <div class="bg-white rounded-lg shadow p-4 border">
+      <div class="flex justify-between items-center mb-2">
+        <h2 class="font-semibold text-red-600 flex items-center gap-2">
+          <i data-lucide="heart" class="w-5 h-5 text-red-600"></i>
+          Clima Organizacional (Gráfico de Radar)
+        </h2>
+        <button class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded-md hover:bg-red-200">
+          Simular Flutuação de Comunicação
+        </button>
+      </div>
+      <canvas id="climaRadar"></canvas>
+    </div>
+  </div>
+
+  <!-- Métricas de bem-estar e risco -->
+  <div class="bg-white rounded-lg shadow p-4 border mb-6">
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="font-semibold text-orange-600 flex items-center gap-2">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-orange-600"></i>
+        Índice de Risco de Burnout (Semanal)
+      </h2>
+      <button class="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded-md hover:bg-orange-200">
+        Simular Flutuação de Burnout
+      </button>
+    </div>
+    <canvas id="burnoutChart"></canvas>
+  </div>
+
+  <!-- Insights automáticos -->
+  <div class="bg-yellow-50 rounded-lg shadow p-4 border border-yellow-200 mb-6">
+    <h2 class="font-semibold text-yellow-700 flex items-center gap-2 mb-2">
+      <i data-lucide="lightbulb" class="w-5 h-5 text-yellow-600"></i>
+      Insights Automáticos do GDH
+    </h2>
+    <ul class="text-sm space-y-1 text-gray-800">
+      <li>• Comunicação da equipe caiu 10% esta semana — sugerir reunião de alinhamento.</li>
+      <li>• Engajamento e confiança altos — reforçar práticas de liderança participativa.</li>
+      <li>• Desempenho coletivo estável — identificar oportunidades de treinamento cruzado.</li>
+      <li>• Risco de Burnout estável (62%) — Manter acompanhamento de bem-estar.</li>
+    </ul>
+  </div>
+
+  <!-- Ações imediatas -->
+  <div class="bg-white rounded-lg shadow p-4 border">
+    <h2 class="font-semibold text-blue-700 flex items-center gap-2 mb-4">
+      <i data-lucide="zap" class="w-5 h-5 text-blue-600"></i>
+      Ações Imediatas
+    </h2>
+    <div class="flex flex-wrap gap-3">
+      <button class="flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">
+        <i data-lucide="play-circle" class="w-5 h-5"></i>
+        Simular Treinamento em VR
+      </button>
+      <button class="flex items-center gap-2 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+        <i data-lucide="calendar" class="w-5 h-5"></i>
+        Agendar Treinamento
+      </button>
+      <button class="flex items-center gap-2 bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        Abrir Conversa de Equipe
+      </button>
+      <button class="flex items-center gap-2 bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300">
+        <i data-lucide="file-text" class="w-5 h-5"></i>
+        Gerar Relatório Detalhado
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Gráfico de desempenho
+    const ctx1 = document.getElementById('desempenhoChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'line',
+      data: {
+        labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'],
+        datasets: [{
+          label: 'Desempenho',
+          data: [85, 88, 90, 92, 87],
+          borderColor: '#3b82f6',
+          backgroundColor: '#3b82f6',
+          tension: 0.3,
+          fill: false,
+          pointRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { min: 80, max: 100 } }
+      }
+    });
+
+    // Gráfico de clima organizacional
+    const ctx2 = document.getElementById('climaRadar').getContext('2d');
+    new Chart(ctx2, {
+      type: 'radar',
+      data: {
+        labels: ['Engajamento', 'Comunicação', 'Confiança', 'Colaboração', 'Bem-estar'],
+        datasets: [{
+          data: [85, 80, 88, 82, 86],
+          backgroundColor: 'rgba(239, 68, 68, 0.2)',
+          borderColor: '#ef4444',
+          pointBackgroundColor: '#ef4444'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          r: {
+            suggestedMin: 0,
+            suggestedMax: 100,
+            angleLines: { color: '#eee' },
+            grid: { color: '#eee' },
+            pointLabels: { color: '#444' }
+          }
+        }
+      }
+    });
+
+    // Gráfico de burnout
+    const ctx3 = document.getElementById('burnoutChart').getContext('2d');
+    new Chart(ctx3, {
+      type: 'line',
+      data: {
+        labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'],
+        datasets: [{
+          label: 'Índice de Risco',
+          data: [55, 56, 58, 60, 62],
+          borderColor: '#f97316',
+          backgroundColor: '#f97316',
+          tension: 0.3,
+          fill: false,
+          pointRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { min: 50, max: 100 } }
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+

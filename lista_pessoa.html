@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profissionais Cadastrados - GDH</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      display: flex;
+    }
+
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    .container {
+      flex: 1;
+      padding: 40px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #6479f2;
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #f3f4ff;
+    }
+
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-edit {
+      background: #4f46e5;
+      color: white;
+      margin-right: 6px;
+    }
+
+    .btn-delete {
+      background: #e11d48;
+      color: white;
+    }
+
+    .add-btn {
+      background: #10b981;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .add-btn:hover {
+      background: #0ea371;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 p-8">
+
+   <div class="flex min-h-screen">
+    <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+     style="border:none; overflow:hidden; scrollbar-width: none; margin:32px;"
+  scrolling="no"
+    ></iframe>
+    </div>
+  <div class="container">
+    <h2 class="mb-4">Profissionais Cadastrados</h2>
+    <button class="add-btn" onclick="window.location.href='cad_pessoa.html'">+ Novo Profissional</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Cargo</th>
+          <th>Setor</th>
+          <th>Sensor ID</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+     // Exemplo de dados iniciais
+    const exemplosIniciais = [
+      { nome: "Dra. Ana Silva", cargo: "Médico Emergencista", equipe: "Emergência", sensor: "ID-SENSOR-001" },
+      { nome: "Dr. João Souza", cargo: "Cirurgião do Trauma", equipe: "Centro Cirúrgico", sensor: "ID-SENSOR-002" },
+      { nome: "Enf. Maria Costa", cargo: "Enfermeira de Emergência", equipe: "UTI", sensor: "ID-SENSOR-003" },
+      { nome: "Tec. Enf. Carlos Lima", cargo: "Técnico de Enfermagem", equipe: "Reabilitação", sensor: "ID-SENSOR-004" }
+    ];
+
+    // Se o localStorage estiver vazio, adiciona os exemplos
+    if (!localStorage.getItem("profissionais")) {
+      localStorage.setItem("profissionais", JSON.stringify(exemplosIniciais));
+    }
+
+    function carregarProfissionais() {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+      const profissionais = JSON.parse(localStorage.getItem("profissionais")) || [];
+
+      profissionais.forEach((prof, index) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${prof.nome}</td>
+          <td>${prof.cargo}</td>
+          <td>${prof.equipe}</td>
+          <td>${prof.sensor}</td>
+          <td>
+            <button class="btn-edit" onclick="editar(${index})">Editar</button>
+            <button class="btn-delete" onclick="excluir(${index})">Excluir</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function editar(index) {
+      localStorage.setItem("editIndex", index);
+      window.location.href = "cad_pessoa.html";
+    }
+
+    function excluir(index) {
+      if (confirm("Deseja realmente excluir este profissional?")) {
+        const profissionais = JSON.parse(localStorage.getItem("profissionais")) || [];
+        profissionais.splice(index, 1);
+        localStorage.setItem("profissionais", JSON.stringify(profissionais));
+        carregarProfissionais();
+      }
+    }
+
+    carregarProfissionais();
+  </script>
+</body>
+</html>

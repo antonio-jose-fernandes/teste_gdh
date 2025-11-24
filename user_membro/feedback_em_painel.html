@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Visão Geral da Coleta de Dados</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      
+
+        h1 {
+            font-size: 24px;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+ body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+
+
+
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 300px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin: 0;
+            color: #222;
+            flex: 1;
+        }
+ 
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .status.ativo { color: #2c7be5; }
+        .status.pendente { color: #f0ad4e; }
+        .status.erro { color: #d9534f; }
+
+        .progress-bar-container {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            height: 8px;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #2c7be5;
+            border-radius: 5px;
+        }
+
+        .toggle {
+            width: 40px;
+            height: 20px;
+            background: #ccc;
+            border-radius: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .toggle::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: 0.3s;
+        }
+
+        .toggle.active {
+            background: #2c7be5;
+        }
+
+        .toggle.active::after {
+            left: 22px;
+        }
+
+        .percent {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            color: #2c7be5;
+        }
+
+          a {
+  text-decoration: none; /* remove o sublinhado */
+}
+    </style>
+</head>
+<body>
+
+    <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+     style="border:none; overflow:hidden; scrollbar-width: none; margin:32px;"  scrolling="no"
+    ></iframe>
+      <div class="flex-1 p-8 overflow-y-auto">
+
+<div class="main-content">
+    <div class="container">
+        <br>
+   <div class="form-group">
+  <header>
+     <div>    
+     
+        <h1>  <i data-lucide="cpu" style="width:36px;height:36px;color:var(--accent)"></i> GDH — Feedback, Alertas e Sugestões IA</h1>
+        <div class="subtitle">Painel para apoiar decisão na composição e desenvolvimento de equipes (treinamentos VR/AR, assistente virtual, relatórios)</div>
+      </div>
+    </header>
+
+
+  
+
+    <!-- Menu lateral -->
+
+  
+    <div class="dashboard">
+
+        <div class="card" title="">
+            <a href="feedback_alertas.html"> 
+            <div class="card-header">
+               <i data-lucide="alert-circle" style="color:red"></i><h3> Alertas Recentes</h3>
+             
+            </div>            
+            </a>
+        </div>
+
+
+        
+        <div class="card" title="">
+             <a href="feedback_assistente.html"> 
+            <div class="card-header">
+                <i data-lucide="user-check" style="color:blue"></i>  <h3>Assistente Virtual — Lembretes & Ações</h3>
+                
+            </div>
+        
+             </a>
+        </div>
+
+     
+
+   
+     
+        <div class="card" title="">
+             <a href="feedback_treinamento.html"> 
+            <div class="card-header">
+                <i data-lucide="calendar" class="icon"></i>
+                <h3>Treinamentos Imersivos (VR / AR)</h3>
+               
+            </div>
+              
+             </a>       
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        document.querySelectorAll('.toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                toggle.classList.toggle('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro de Profissionais de Saúde - GDH</title>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex;
+    }
+
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    .content {
+      flex: 1;
+      padding: 40px 60px;
+      overflow-y: auto;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      padding: 40px 50px;
+      border: 1px solid #e5e7eb;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0e0e0f;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0e0e0e;
+      margin-top: 40px;
+      margin-bottom: 10px;
+    }
+
+    p.subtext {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 30px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 16px 0 30px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #111827;
+      background-color: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+
+    button {
+      width: 100%;
+      background-color: #4f46e5;
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background-color: #4338ca;
+      transform: translateY(-1px);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 40px;
+    }
+
+    /* Seção de competências */
+    .competencia-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      transition: background 0.2s;
+    }
+
+    .competencia-item:hover {
+      background: #eef2ff;
+    }
+
+    .competencia-item label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .competencia-item input[type="number"] {
+      width: 60px;
+      text-align: center;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+    }
+
+    .competencia-item input[type="number"]:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+   <!-- Menu lateral -->
+  <iframe 
+    src="menu.html"
+    scrolling="no"
+    style="border:none; overflow:hidden; margin:32px;"
+  ></iframe>
+
+  <div class="flex-1 p-8 overflow-y-auto">
+    <div class="content">
+      <div class="container">
+        <h1>Cadastro de Profissionais de Saúde</h1>
+        <hr />
+        <p class="subtext">
+          Complete os dados para criar o perfil GDH e vincular o profissional à equipe de alta performance.
+        </p>
+
+        <form>
+          <!-- DADOS BÁSICOS -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome do Profissional</label>
+              <input type="text" id="nome" placeholder="Ex: Dra. Ana Luiza" />
+            </div>
+            <div class="form-group">
+              <label for="cargo">Função/Cargo</label>
+              <select id="cargo">
+                <option>Médico</option>
+                <option>Enfermeiro</option>
+                <option>Técnico de Enfermagem</option>
+                <option>Fisioterapeuta</option>
+                <option>Nutricionista</option>
+                <option>Psicólogo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="equipe">Equipe de Alocação (GDH Coletivo)</label>
+              <select id="equipe">
+                <option>Time Alpha (UTI)</option>
+                <option>Time Beta (Centro Cirúrgico)</option>
+                <option>Time Gama (Emergência)</option>
+                <option>Time Delta (Reabilitação)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sensor">Vínculo de Dados (Sensor ID)</label>
+              <input type="text" id="sensor" placeholder="ID-SENSOR-2024-AL" />
+            </div>
+          </div>
+
+          <!-- COMPETÊNCIAS TÉCNICAS -->
+          <h2>Competências Técnicas</h2>
+          <hr />
+          <div class="competencia-item">
+            <label><input type="checkbox"> Punção venosa</label>
+            <input type="number" min="1" max="10" placeholder="0">
+          </div>
+          <div class="competencia-item">
+            <label><input type="checkbox"> Ventilação mecânica</label>
+            <input type="number" min="1" max="10" placeholder="0">
+          </div>
+          <div class="competencia-item">
+            <label><input type="checkbox"> Administração de medicamentos</label>
+            <input type="number" min="1" max="10" placeholder="0">
+          </div>
+          <div class="competencia-item">
+            <label><input type="checkbox"> Interpretação de exames laboratoriais</label>
+            <input type="number" min="1" max="10" placeholder="0">
+          </div>
+
+          <!-- COMPETÊNCIAS COMPORTAMENTAIS -->
+          <h2>Competências Comportamentais</h2>
+          <hr />
+          <div class="competencia-item">
+            <label><input type="checkbox"> Trabalho em equipe</label>
+            <input type="number" min="1" max="10" placeholder="1">
+          </div>
+            <div class="competencia-item">
+            <label><input type="checkbox"> Comunicação</label>
+            <input type="number" min="1" max="10" placeholder="1">
+          </div>
+
+          <div class="competencia-item">
+            <label><input type="checkbox"> Empatia </label>
+            <input type="number" min="1" max="10" placeholder="1">
+          </div>
+          <div class="competencia-item">
+            <label><input type="checkbox"> Liderança</label>
+            <input type="number" min="1" max="10" placeholder="1">
+          </div>
+          <div class="competencia-item">
+            <label><input type="checkbox"> Resiliência sob pressão</label>
+            <input type="number" min="1" max="10" placeholder="1">
+          </div>
+
+           <div class="competencia-item">
+            <label><input type="checkbox"> Tomada de decisão</label>
+            <input type="number" min="1" max="10" placeholder="1">
+          </div>
+
+           <div class="competencia-item">
+            <label><input type="checkbox"> Colaboração </label>
+            <input type="number" min="1" max="10" placeholder="1">
+          </div>
+
+          <button type="submit">Cadastrar e Iniciar Monitoramento GDH</button>
+        </form>
+      </div>
+
+      
+    </div>
+  </div>
+</body>
+</html>

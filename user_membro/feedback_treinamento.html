@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <meta charset="utf-8" />
+  <title>GDH — Feedback, Alertas e Sugestões (IA)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{
+      --bg:#f5f7fb; --card:#fff; --accent:#2c7be5; --muted:#6b7280;
+      --success:#2ea44f; --warning:#f59e0b; --danger:#ef4444;
+      --glass: rgba(255,255,255,0.7);
+      font-family: Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{ margin:0; background:var(--bg); color:#0f172a; }
+    .container{ max-width:1200px; margin:28px auto; padding:20px; }
+    header{ display:flex; align-items:center; gap:14px; }
+    h1{ font-size:20px; margin:0; }
+    .subtitle{ color:var(--muted); font-size:13px; margin-top:4px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 320px 1fr 360px;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    /* Cards */
+    .card{ background:var(--card); border-radius:12px; padding:16px; box-shadow:0 6px 20px rgba(8,15,30,0.06); }
+    .card h3{ margin:0; font-size:16px; display:flex; gap:8px; align-items:center }
+    .muted{ color:var(--muted); font-size:13px; }
+    .alert{ display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:8px; margin-top:12px; }
+    .alert.crit{ background: rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.12); color:var(--danger); }
+    .alert.warn{ background: rgba(245,158,11,0.06); border:1px solid rgba(245,158,11,0.12); color:var(--warning); }
+    .alert.info{ background: rgba(44,123,229,0.06); border:1px solid rgba(44,123,229,0.12); color:var(--accent); }
+
+    .btn{ display:inline-flex; gap:8px; align-items:center; border:0; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:600; }
+    .btn.primary{ background:var(--accent); color:#fff; }
+    .btn.ghost{ background:transparent; border:1px solid #e6eefc; color:var(--accent); }
+    .btn.warn{ background:var(--warning); color:#fff; }
+    .small{ font-size:13px; padding:6px 10px; border-radius:7px; }
+
+    /* Suggestion list */
+    .suggestion{ display:flex; justify-content:space-between; gap:12px; margin-top:12px; align-items:center; }
+    .suggestion .meta{ font-size:13px; color:var(--muted); }
+    .pill{ background:#f1f5f9; padding:6px 8px; border-radius:999px; font-size:12px; color:var(--muted); }
+
+    /* Assistant */
+    .form-row{ display:flex; gap:8px; margin-top:10px; }
+    input[type="text"], input[type="datetime-local"], textarea, select{
+      width:100%; padding:8px 10px; border-radius:8px; border:1px solid #e6eefc; font-size:14px;
+    }
+
+    /* Report area */
+    .report-legend{ display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+    .legend-item{ display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+
+    /* Toast */
+    .toast-wrap{ position:fixed; right:18px; bottom:18px; display:flex; flex-direction:column; gap:10px; z-index:9999; }
+    .toast{ background: #111827; color:#fff; padding:12px 14px; border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,0.2); font-size:14px; display:flex; gap:10px; align-items:center; }
+
+    footer{ margin-top:18px; color:var(--muted); font-size:13px; }
+    @media (max-width:1000px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+     body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex;
+    }
+
+    /* MENU LATERAL */
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    input[type="range"] {
+  width: 100%;
+  height: 6px;
+  border-radius: 5px;
+  background: #ddd;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+/* Customiza o "preenchimento" colorido (Chrome, Edge) */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: currentColor;
+}
+
+/* Firefox */
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: currentColor;
+}
+
+/* Define cores específicas via classes */
+.range-red   { color: #ef4444; }
+.range-blue  { color: #3b82f6; }
+.range-green { color: #10b981; }
+.range-yellow{ color: #f59e0b; }
+.range-purple{ color: #8b5cf6; }
+.range-pink  { color: #ec4899; }
+.range-cyan  { color: #06b6d4; }
+.range-gray  { color: #6b7280; }
+
+/* Mostra o número à direita */
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.range-value {
+  width: 40px;
+  text-align: center;
+  font-weight: bold;
+}
+
+  </style>
+</head>
+<body class="bg-gray-50 p-8">
+
+   <div class="flex min-h-screen">
+    <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+     style="border:none; overflow:hidden; scrollbar-width: none; margin:32px;"
+  scrolling="no"
+    ></iframe>
+    </div>
+  
+  <div class="container">
+    <header>
+      <i data-lucide="cpu" style="width:36px;height:36px;color:var(--accent)"></i>
+      <div>
+        <h1>GDH — Feedback, Alertas e Sugestões IA</h1>
+        <div class="subtitle">Painel para apoiar decisão na composição e desenvolvimento de equipes (treinamentos VR/AR, assistente virtual, relatórios)</div>
+      </div>
+    </header>
+
+   
+     
+
+      <!-- RIGHT: VR/AR trainings -->
+      <div class="card">
+        <h3><i data-lucide="vr" style="color:var(--accent)"></i> Treinamentos Imersivos (VR / AR)</h3>
+        <div class="muted">Sugestões de módulos imersivos recomendados pela IA</div>
+
+        <div id="trainingList" style="margin-top:12px;">
+          <!-- training suggestions -->
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+          <button class="btn warn small" id="bookTraining"><i data-lucide="calendar"></i> Agendar Sessão Piloto</button>
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid #eef4ff" />
+
+      
+      <a href="feedback_em_painel.html" class="voltar-btn">← Voltar</a>
+        </div>
+        <br>
+          <div class="muted">Observação: Recomendações exibidas são simulações geradas localmente para prototipagem. 
+            O sistema real deve obedecer a governança de dados e validação clínica.</div>
+       </div>
+    </div>
+
+    <footer style="max-width:1200px;margin:18px auto;padding:0 20px;">
+    
+    </footer>
+  </div>
+
+  <!-- Toasts container -->
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script>
+
+       
+    lucide.createIcons();
+
+    /* ---------- Demo Data ---------- */
+    const alerts = [
+      { level:"crit", title:"Sobrecarga no turno noturno - UTI", detail:"Média de carga > 120% em 3 últimos dias", time:"há 2h" },
+      { level:"warn", title:"Ausência de técnico sênior agendada", detail:"Falta confirmada para 2/6 no turno das 20h", time:"ontem" },
+      { level:"info", title:"Dados de smartwatch incompletos", detail:"Perda de 14% dos registros nas últimas 24h", time:"30 min" }
+    ];
+
+    const suggestions = [
+      { id:1, title:"Adicionar Tec. com experiência em procedimentos invasivos", reason:"Reduz risco de eventos críticos; aumenta cobertura técnica em 15%" },
+      { id:2, title:"Reforçar liderança sênior no turno noturno", reason:"Melhora coordenação e reduz conflitos potenciais" },
+      { id:3, title:"Treinamento VR: Simulação de código de emergência", reason:"Aumenta taxa de resposta e coordenação interprofissional" }
+    ];
+
+    const trainings = [
+      { id:"vr1", title:"VR — Treinamento de Assepsia.", duration:"2h", impact:"Alto" },
+      { id:"vr2", title:"AR — Treinamento de manejo seguro de cateteres e ventilação mecânica.", duration:"1.5h", impact:"Médio-Alto" },
+      { id:"vr3", title:"VR — Treinamento para diluição, estabilidade e compatibilidade de medicamentos", duration:"1h", impact:"Médio" }
+    ];
+
+    /* ---------- DOM Rendering ---------- */
+  
+
+   
+
+    function renderTrainings(){
+      const c = document.getElementById('trainingList');
+      c.innerHTML = "";
+      trainings.forEach(t=>{
+        const el = document.createElement('div');
+        el.className = "suggestion";
+        el.innerHTML = `<div>
+            <div style="font-weight:700">${t.title}</div>
+            <div class="meta">${t.duration} • Impacto: ${t.impact}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+            <button class="btn small ghost" onclick="previewTraining('${t.id}')"><i data-lucide="eye"></i> Visualizar</button>
+            <button class="btn small primary" onclick="applyTraining('${t.id}')"><i data-lucide="play-circle"></i> Iniciar piloto</button>
+          </div>`;
+        c.appendChild(el);
+      });
+      lucide.createIcons();
+    }
+
+   
+    renderTrainings();
+
+    /* ---------- Interactions ---------- */
+    function ackAlert(title){
+      showToast("Alerta reconhecido: " + title);
+      // Demo: remove alert from list
+      const idx = alerts.findIndex(a=>a.title===title);
+      if(idx>-1){ alerts.splice(idx,1); renderAlerts(); }
+    }
+
+    function applySuggestion(id){
+      const s = suggestions.find(x=>x.id===id);
+      showToast("Sugestão aplicada: " + s.title);
+      // For prototyping, push applied suggestion to trainings or reminders
+      trainings.unshift({ id:"auto_"+id, title:s.title, duration:"1h", impact:"Médio" });
+      renderTrainings();
+    }
+
+    function previewTraining(id){
+      const t = trainings.find(x=>x.id===id);
+      if(!t) return;
+      alert(`Preview do treinamento:\n\n${t.title}\nDuração: ${t.duration}\nImpacto estimado: ${t.impact}`);
+    }
+
+    function applyTraining(id){
+      showToast("Sessão piloto iniciada: " + id);
+    }
+
+   
+      function updateValue(rangeInput) {
+          const valueSpan = rangeInput.nextElementSibling;
+          valueSpan.textContent = rangeInput.value;
+
+          // Atualiza a cor do preenchimento até o ponto atual (Chrome/Edge)
+          const value = (rangeInput.value - rangeInput.min) / (rangeInput.max - rangeInput.min) * 100;
+          rangeInput.style.background = `linear-gradient(to right, ${rangeInput.style.color || rangeInput.classList[0]} ${value}%, #ddd ${value}%)`;
+        }
+        document.querySelectorAll('input[type="range"]').forEach(updateValue);
+   
+
+    
+
+   
+
+   
+
+
+  </script>
+</body>
+</html>

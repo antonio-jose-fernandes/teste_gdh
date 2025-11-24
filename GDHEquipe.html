@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Equipes GDH</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+        body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex; /* cria layout lateral */
+    }
+
+    /* IFRAME DO MENU */
+    iframe {
+      width: 240px; /* largura do menu */
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    .team-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+   
+
+    .team-name {
+      font-size:35px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+
+
+
+
+
+    .member-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .member-list li {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .member-list i {
+      color: #6479f2;
+      margin-right: 8px;
+    }
+
+  .team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Alinha o topo do texto e botões */
+}
+
+.team-buttons {
+  display: flex;
+  flex-direction: column; /* um abaixo do outro */
+  align-items: flex-end;  /* alinhados à direita */
+  gap: 8px;               /* espaçamento entre botões */
+}
+
+.btn-view {
+  background-color: #6479f2;
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.btn-view:hover {
+  background-color: #4f63e6;
+}
+
+    
+
+    h2 {
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 p-8">
+
+   <div class="flex min-h-screen">
+    <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+     style="border:none; overflow:hidden; scrollbar-width: none; margin:32px;"
+  scrolling="no"
+    ></iframe>
+    </div>
+
+
+
+
+  <div class="container">
+    <h2>Equipes GDH</h2>
+
+    <!-- EQUIPE 1 -->
+    <div class="team-item">
+     <div class="team-header">
+        <div class="team-name"><i class="bi bi-people-fill"></i> Equipe Alfa</div>  
+        <div class="team-buttons">          
+          <button class="btn-view" onclick="window.location.href='Simulador_de_equipe.html'">
+            <i class="bi bi-eye"></i> GDH - EQUIPE
+          </button> 
+          <button class="btn-view" onclick="window.location.href='feedback_em_painel.html'">
+            <i class="bi bi-chat-left-heart"></i> Feedback e Ações Recomendadas
+          </button>   
+        </div>
+      </div>      
+      <ul class="member-list">
+        <li><i class="bi bi-person-badge"></i> Dra. Ana Silva — Médica emergencista</li>
+        <li><i class="bi bi-person-badge"></i> Dr. João Souza — Cirurgião do trauma</li>
+        <li><i class="bi bi-person-badge"></i> Enf. Maria Costa — Enfermeira de emergência</li>
+        <li><i class="bi bi-person-badge"></i> Tec. Enf. Carlos Lima — Técnico de enfermagem</li>
+      </ul>
+     
+    </div>
+
+    <!-- EQUIPE 2 -->
+    <div class="team-item">
+      <div class="team-header">
+        <div class="team-name"><i class="bi bi-people-fill"></i> Equipe Beta</div>
+        <div class="team-buttons">          
+          <button class="btn-view" onclick="window.location.href='Simulador_de_equipe.html'">
+            <i class="bi bi-eye"></i> GDH - EQUIPE
+          </button> 
+          <button class="btn-view" onclick="window.location.href='feedback_em_painel.html'">
+            <i class="bi bi-chat-left-heart"></i> Feedback e Ações Recomendadas
+          </button>   
+        </div>
+      </div>
+      <ul class="member-list">
+        <li><i class="bi bi-person-badge"></i> Dr. Pedro Ramos — Ortopedista</li>
+        <li><i class="bi bi-person-badge"></i> Dra. Camila Rocha — Médica residente</li>
+        <li><i class="bi bi-person-badge"></i> Enf. Júlia Andrade — Enfermeira de apoio</li>
+        <li><i class="bi bi-person-badge"></i> Tec. Enf. Marcos Lira — Técnico de sala cirúrgica</li>
+      </ul>
+    </div>
+
+    <!-- EQUIPE 3 -->
+    <div class="team-item">
+      <div class="team-header">
+        <div class="team-name"><i class="bi bi-people-fill"></i> Equipe Gama</div>
+        <div class="team-buttons">          
+          <button class="btn-view" onclick="window.location.href='Simulador_de_equipe.html'">
+            <i class="bi bi-eye"></i> GDH - EQUIPE
+          </button> 
+          <button class="btn-view" onclick="window.location.href='feedback_em_painel.html'">
+            <i class="bi bi-chat-left-heart"></i> Feedback e Ações Recomendadas
+          </button>   
+        </div>
+      </div>
+      <ul class="member-list">
+        <li><i class="bi bi-person-badge"></i> Dra. Sofia Melo — Médica clínica geral</li>
+        <li><i class="bi bi-person-badge"></i> Enf. André Torres — Enfermeiro de triagem</li>
+        <li><i class="bi bi-person-badge"></i> Nut. Camila Prado — Nutricionista hospitalar</li>
+        <li><i class="bi bi-person-badge"></i> Psi. Luana Reis — Psicóloga da equipe</li>
+      </ul>
+    </div>
+
+    <!-- EQUIPE 4 -->
+    <div class="team-item">
+      <div class="team-header">
+        <div class="team-name"><i class="bi bi-people-fill"></i> Equipe Delta</div>
+         <div class="team-buttons">          
+          <button class="btn-view" onclick="window.location.href='Simulador_de_equipe.html'">
+            <i class="bi bi-eye"></i> GDH - EQUIPE
+          </button> 
+          <button class="btn-view" onclick="window.location.href='feedback_em_painel.html'">
+            <i class="bi bi-chat-left-heart"></i> Feedback e Ações Recomendadas
+          </button>   
+        </div>
+      </div>
+      <ul class="member-list">
+        <li><i class="bi bi-person-badge"></i> Dr. Ricardo Lima — Intensivista</li>
+        <li><i class="bi bi-person-badge"></i> Dra. Helena Alves — Médica residente</li>
+        <li><i class="bi bi-person-badge"></i> Enf. Lucas Ferreira — Coordenador de enfermagem</li>
+        <li><i class="bi bi-person-badge"></i> Tec. Enf. Paula Dias — Técnica de UTI</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

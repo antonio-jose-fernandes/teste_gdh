@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard de Equipes</title>
+
+  <!-- Tailwind + Chart.js + Bootstrap -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafc;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-weight: 600;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .btn-link {
+      color: #4f46e5;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body class="text-gray-800">
+
+  <!-- Menu lateral -->
+  <iframe src="menu.html" scrolling="no" style="border:none; overflow:hidden; margin:32px;"></iframe>
+
+  <!-- Conteúdo principal -->
+  <main class="max-w-7xl mx-auto p-8 space-y-10 w-full">
+    
+    <!-- 🔹 Gráfico geral -->
+    <section class="bg-white p-6 rounded-2xl shadow">
+      <h2 class="text-lg mb-4 text-indigo-700">Evolução da Criação de Equipes</h2>
+      <canvas id="equipesChart" height="100"></canvas>
+    </section>
+
+    <!-- 🔹 Novo gráfico - Profissionais que requerem intervenção -->
+    <section class="bg-white p-6 rounded-2xl shadow">
+      <h2 class="text-lg mb-4 text-indigo-700">Profissionais GDH</h2>
+      <p class="text-sm text-gray-500 mb-4">Indicadores de melhoria baseados nas últimas avaliações.</p>
+      <canvas id="problemasChart" height="100"></canvas>
+    </section>
+
+    <!-- 🔹 Cards de equipes -->
+    <section>
+      <h2 class="text-lg mb-4 text-indigo-700">Fluxos de Trabalhos Ativos</h2>
+      <div id="listaEquipes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards gerados dinamicamente -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 🔹 Modal Bootstrap -->
+  <div class="modal fade" id="insightsModal" tabindex="-1" aria-labelledby="insightsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 shadow">
+        <div class="modal-header bg-indigo-600 text-white">
+          <h5 class="modal-title" id="insightsModalLabel">Insights e Sugestões do GDH</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="conteudoInsights">
+            <p class="text-muted">Selecione uma equipe para visualizar as sugestões.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 🔹 Dados simulados
+    const equipes = [
+      {
+        nome: "Fluxo de Trabalho: Atendimento de Politraumatismo",
+        criacao: "2025-09-01",
+        membros: ["Dra. Ana Silva", "Dr. João Souza", "Enf. Maria Costa", "Tec. Enf. Carlos Lima"],
+        desempenho: 97,
+        risco: "Baixo",
+        status: "Ativa",
+        competencias: {
+          tecnica: 85,
+          compatibilidade: 78,
+          previsao: 90
+        }
+      },
+      {
+        nome: "Fluxo de Trabalho: Cirurgia de Vesícula",
+        criacao: "2025-09-15",
+        membros: ["Dr. João Souza", "Dra. Maria", "Enf. Maria Costa"],
+        desempenho: 99,
+        risco: "Baixo",
+        status: "Ativa",
+        competencias: {
+          tecnica: 70,
+          compatibilidade: 82,
+          previsao: 68
+        }
+      },
+      {
+        nome: "Fluxo de Trabalho: Consulta Ambulatorial",
+        criacao: "2025-10-03",
+        membros: ["Dra. Sofia", "Enf. André"],
+        desempenho: 100,
+        risco: "Médio",
+        status: "Ativa",
+        competencias: {
+          tecnica: 95,
+          compatibilidade: 88,
+          previsao: 93
+        }
+      }
+    ];
+
+    const container = document.getElementById("listaEquipes");
+
+    // 🔹 Renderizar cards
+    equipes.forEach((eq, index) => {
+      const card = document.createElement("div");
+      card.className = "bg-white p-5 rounded-xl shadow hover:shadow-lg transition flex flex-col justify-between";
+
+      card.innerHTML = `
+        <div>
+          <h3 class="text-lg font-semibold text-indigo-700 mb-2">${eq.nome}</h3>
+          <p class="text-sm text-gray-500 mb-2">Período: ${new Date(eq.criacao).toLocaleDateString()}</p>
+          <p class="text-sm"><strong>Membros:</strong> ${eq.membros.join(", ")}</p>
+          <p class="text-sm mt-1" title="A previsão de desempenho de equipes é obtida a partir da integração entre a avaliação 360° e o feedback do supervisor, que tem se mostrado uma abordagem robusta e coerente com a literatura contemporânea sobre comportamento organizacional e análise de desempenho mediada por tecnologia. Essa estratégia combina perspectivas múltiplas sobre o comportamento dos profissionais, permitindo uma leitura mais holística e confiável das dinâmicas de equipe, sobretudo em contextos de alta complexidade, como o ambiente hospitalar.
+"><strong>Previsão de Desempenho:</strong> ${eq.desempenho}%</p>
+          <p class="text-sm mt-1"  title="A utilização de dispositivos vestíveis para prever o risco potencial de conflitos em equipes representa um avanço significativo na integração entre tecnologia, psicofisiologia e gestão de desempenho coletivo. Esses dispositivos, como smartwatches, pulseiras biométricas e sensores de movimento, possibilitam a coleta contínua e não invasiva de dados fisiológicos e comportamentais dos profissionais, oferecendo uma leitura objetiva do estado emocional e físico da equipe em tempo real. No ambiente hospitalar, em que o trabalho é caracterizado por alta carga cognitiva, ritmo intenso e decisões críticas sob pressão, tais tecnologias permitem identificar sinais precoces de tensão interpessoal antes que se convertam em conflitos abertos (McDuff et al., 2023; Zhang & Calvo, 2024)."><strong>Risco Potencial de Conflito:</strong> ${eq.risco}</p>
+
+          <div class="flex flex-wrap gap-2 mt-3">
+            <a href="Simulador_de_equipe.html" class="text-xs bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full hover:bg-indigo-100 transition">Visualizar parâmetros</a>
+
+            <button
+              data-bs-toggle="modal" 
+              data-bs-target="#insightsModal"
+              onclick="mostrarInsights('${eq.nome}', ${index})"
+              class="text-xs bg-green-50 text-green-700 px-3 py-1 rounded-full hover:bg-green-100 transition">
+              Insights do GDH
+            </button>
+          </div>
+        </div>
+
+        <canvas id="graficoEquipe${index}" height="160" class="mt-4"></canvas>
+      `;
+
+      container.appendChild(card);
+
+      // Mini gráfico de barras
+      new Chart(document.getElementById(`graficoEquipe${index}`), {
+        type: 'bar',
+        data: {
+          labels: ['Técnica', 'Compatibilidade', 'Previsão'],
+          datasets: [{
+            data: [eq.competencias.tecnica, eq.competencias.compatibilidade, eq.competencias.previsao],
+            backgroundColor: ['#6366f1', '#60a5fa', '#34d399']
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 100 } }
+        }
+      });
+    });
+
+    // 🔹 Função para exibir insights
+    function mostrarInsights(nomeEquipe, index) {
+      const insightsDiv = document.getElementById("conteudoInsights");
+      insightsDiv.innerHTML = `
+        <h6 class="fw-semibold text-indigo-700 mb-3">${nomeEquipe}</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">🔹 Risco de <strong>Burnout</strong> elevado entre membros-chave.</li>
+          <li class="list-group-item">🔹 Comunicação em transferências de plantão abaixo do ideal.</li>
+          <li class="list-group-item">🔹 Feedback entre pares inconsistente, dificultando aprendizado rápido.</li>
+          <li class="list-group-item">🔹 Liderança clínica forte, mas sem protocolos claros em emergências.</li>
+          <li class="list-group-item">🔹 Alta colaboração geral, mas com sobrecarga de funções específicas.</li>
+        </ul>
+      `;
+    }
+
+    // 🔹 Gráfico geral de criação de equipes
+    new Chart(document.getElementById('equipesChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov'],
+        datasets: [{
+          label: 'Equipes criadas',
+          data: [9, 3, 5, 4, 8, 10],
+          borderColor: '#6366f1',
+          backgroundColor: 'rgba(99, 102, 241, 0.1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+
+
+
+    // 🔹 Novo gráfico - Profissionais que Requerem Intervenção
+
+    const tooltipTextos = [
+    'A colaboração, por sua vez, complementa a comunicação ao promover a interdependência funcional e a partilha de conhecimento entre os membros da equipe. Kogut, Witte e Hoffmann (2023) destacam que a colaboração eficaz depende de estruturas cognitivas compartilhadas e de um ambiente de confiança que favoreça a aprendizagem coletiva. Sultana e Akter (2024) reforçam que a liderança colaborativa e o ambiente de trabalho psicologicamente seguro aumentam a percepção de clima positivo e de segurança entre profissionais da saúde, favorecendo a coesão organizacional.',
+    'Nível de conhecimento técnico e domínio da função.',
+    'A comunicação emerge como um dos pilares centrais da performance coletiva, sendo reconhecida como elemento essencial para a coordenação, a confiança e a segurança psicológica dentro das equipes. De acordo com o relatório do Chartered Institute of Personnel and Development (CIPD, 2023), a qualidade da comunicação influencia diretamente o engajamento e a clareza de papéis, aspectos críticos para o desempenho organizacional. Em ambientes hospitalares, a fluidez comunicacional é também associada à redução de erros e à melhoria na experiência do paciente (BMC Health Services Research, 2023).',
+    'A empatia aparece como um indicador emergente de alto valor preditivo para o desempenho de equipes, especialmente em ambientes de cuidado. Dymond et al. (2022) destacam que a empatia, compreendida como a capacidade de perceber e compreender as emoções dos outros, é uma competência que sustenta relações profissionais saudáveis e melhora a comunicação clínica. Maalouf et al. (2025) complementam que programas de formação e tecnologia educativa podem aprimorar a empatia, inclusive por meio de simulações e ambientes digitais — o que torna o GDH um instrumento potencial para a sensibilização e o desenvolvimento empático de profissionais de saúde.',
+    'A liderança no contexto de alta performance tem evoluído de modelos hierárquicos para abordagens mais empáticas e distribuídas. Gatenby et al. (2023) argumentam que a liderança é um dos principais fatores de engajamento e bem-estar no trabalho. Molero, Herrero e Valentín (2023) demonstram empiricamente que lideranças voltadas à saúde mental e ao suporte emocional promovem maior coesão e comunicação aberta nas equipes de saúde. No GDH, a análise da liderança busca identificar estilos que reforçam a segurança psicológica e a confiança interpessoal, favorecendo a autorregulação e a aprendizagem organizacional.',    
+    'A resiliência sob pressão é um componente crítico no contexto hospitalar, caracterizado por demandas emocionais intensas e decisões rápidas. Çam, Sert e Uluğ (2023) demonstram, por meio de análise de redes, que equipes resilientes mantêm níveis mais estáveis de desempenho e apoio mútuo durante períodos de crise, como a pandemia de COVID-19. Kaloeti et al. (2023) complementam que a resiliência é preditora de menor esgotamento e maior satisfação no trabalho, sendo fundamental para sustentar o bem-estar organizacional. No GDH, o monitoramento da resiliência visa antecipar sinais de fadiga e apoiar estratégias de autocuidado e suporte coletivo.',
+    'A tomada de decisão é outro indicador fundamental, pois representa o modo como as equipes distribuem o poder cognitivo e operacional para alcançar resultados eficientes. Estudos recentes mostram que decisões eficazes são mais bem sustentadas quando baseadas em expertise compartilhada e em processos participativos (Management Dynamics, 2024). Revisões sistemáticas indicam que equipes que desenvolvem estruturas de decisão distribuída apresentam melhor desempenho e maior satisfação coletiva (Implementation Science, 2024), reforçando a importância de o GDH identificar padrões de decisão e seus impactos sobre o desempenho coletivo.',
+    'O trabalho em equipe constitui um construto integrador que sintetiza comunicação, colaboração e reflexividade. Segundo o relatório do CIPD (2023), EAP se caracterizam pela definição clara de papéis, coesão, confiança mútua e capacidade reflexiva. Um estudo publicado na Global Research Journal of Management and Social Sciences (ZAP JOURNALS, 2024) evidencia que equipes reflexivas, ou seja, aquelas que analisam continuamente suas práticas, apresentam maior adaptabilidade e capacidade de inovação, atributos centrais no contexto do GDH, que busca monitorar e aprimorar dinâmicas humanas em tempo real.'
+  ];
+
+
+    new Chart(document.getElementById('problemasChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Colaboração' ,
+          'Competência Técnica',
+          'Comunicação',
+          'Empatia',
+          'Liderança',
+          'Resiliência sob pressão',
+          'Tomada de decisão',
+          'Trabalho em equipe'
+        ],
+        datasets: [{
+          label: ' Profissionais',
+          data: [85, 53, 48,85,98,58,75,69], // valores simulados
+          backgroundColor: ['#1f4444', '#459e0b', '#7b82f6','#ef4444', '#f59e0b', '#3b82f6','#ef8854', '#559e2b']
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false },
+          tooltip: {
+          callbacks: {
+            label: function(context) {
+              const index = context.dataIndex;
+              const valor = context.parsed.y;
+              const texto = tooltipTextos[index];
+               // Quebra o texto a cada 60 caracteres, por exemplo
+              const linhas = texto.match(/.{1,60}(\s|$)/g);
+               return [
+                
+                ...linhas // adiciona as linhas abaixo
+              ];
+            }
+          }
+         }},
+        scales: {
+          y: { beginAtZero: true, ticks: { stepSize: 1 } }
+        }
+       
+      }
+    });
+  </script>
+</body>
+</html>

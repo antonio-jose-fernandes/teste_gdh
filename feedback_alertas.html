@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>GDH — Feedback, Alertas e Sugestões (IA)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{
+      --bg:#f5f7fb; --card:#fff; --accent:#2c7be5; --muted:#6b7280;
+      --success:#2ea44f; --warning:#f59e0b; --danger:#ef4444;
+      --glass: rgba(255,255,255,0.7);
+      font-family: Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{ margin:0; background:var(--bg); color:#0f172a; }
+    .container{ max-width:1200px; margin:28px auto; padding:20px; }
+    header{ display:flex; align-items:center; gap:14px; }
+    h1{ font-size:20px; margin:0; }
+    .subtitle{ color:var(--muted); font-size:13px; margin-top:4px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 320px 1fr 360px;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    /* Cards */
+    .card{ background:var(--card); border-radius:12px; padding:16px; box-shadow:0 6px 20px rgba(8,15,30,0.06); }
+    .card h3{ margin:0; font-size:16px; display:flex; gap:8px; align-items:center }
+    .muted{ color:var(--muted); font-size:13px; }
+    .alert{ display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:8px; margin-top:12px; }
+    .alert.crit{ background: rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.12); color:var(--danger); }
+    .alert.warn{ background: rgba(245,158,11,0.06); border:1px solid rgba(245,158,11,0.12); color:var(--warning); }
+    .alert.info{ background: rgba(44,123,229,0.06); border:1px solid rgba(44,123,229,0.12); color:var(--accent); }
+
+    .btn{ display:inline-flex; gap:8px; align-items:center; border:0; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:600; }
+    .btn.primary{ background:var(--accent); color:#fff; }
+    .btn.ghost{ background:transparent; border:1px solid #e6eefc; color:var(--accent); }
+    .btn.warn{ background:var(--warning); color:#fff; }
+    .small{ font-size:13px; padding:6px 10px; border-radius:7px; }
+
+    /* Suggestion list */
+    .suggestion{ display:flex; justify-content:space-between; gap:12px; margin-top:12px; align-items:center; }
+    .suggestion .meta{ font-size:13px; color:var(--muted); }
+    .pill{ background:#f1f5f9; padding:6px 8px; border-radius:999px; font-size:12px; color:var(--muted); }
+
+    /* Assistant */
+    .form-row{ display:flex; gap:8px; margin-top:10px; }
+    input[type="text"], input[type="datetime-local"], textarea, select{
+      width:100%; padding:8px 10px; border-radius:8px; border:1px solid #e6eefc; font-size:14px;
+    }
+
+    /* Report area */
+    .report-legend{ display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+    .legend-item{ display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+
+    /* Toast */
+    .toast-wrap{ position:fixed; right:18px; bottom:18px; display:flex; flex-direction:column; gap:10px; z-index:9999; }
+    .toast{ background: #111827; color:#fff; padding:12px 14px; border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,0.2); font-size:14px; display:flex; gap:10px; align-items:center; }
+
+    footer{ margin-top:18px; color:var(--muted); font-size:13px; }
+    @media (max-width:1000px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+     body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex;
+    }
+
+    /* MENU LATERAL */
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 p-8">
+
+   <div class="flex min-h-screen">
+    <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+     style="border:none; overflow:hidden; scrollbar-width: none; margin:32px;"
+  scrolling="no"
+    ></iframe>
+    </div>
+  
+  <div class="container">
+    <header>
+      <i data-lucide="cpu" style="width:36px;height:36px;color:var(--accent)"></i>
+      <div>
+        <h1>GDH — Feedback, Alertas e Sugestões IA</h1>
+        <div class="subtitle">Painel para apoiar decisão na composição e desenvolvimento de equipes (treinamentos VR/AR, assistente virtual, relatórios)</div>
+      </div>
+    </header>
+
+  
+      <!-- LEFT: Alerts & Suggestions -->
+      <div class="card">
+       
+        <div class="muted">Notificações que requerem atenção para a composição da equipe</div>
+
+        <div id="alertsContainer">
+          <!-- populated by JS -->
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid #eef4ff" />
+
+        <h3><i data-lucide="lightbulb" style="color:var(--accent)"></i> Sugestões Automáticas (IA)</h3>
+        <div class="muted">Recomendações geradas com base nas últimas análises do GDH</div>
+
+        <div id="suggestionsList">
+          <!-- suggestions inserted by JS -->
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:8px;">
+          <button class="btn primary" id="applyTopSuggestion"><i data-lucide="bolt"></i> Aplicar sugestão principal</button>
+          <button class="btn ghost" id="exploreAlternatives"><i data-lucide="shuffle"></i> Explorar alternativas</button>
+        </div>
+      
+        <br>
+          <a href="feedback_em_painel.html" class="voltar-btn">← Voltar</a>
+      </div>
+
+     
+   
+
+    <footer style="max-width:1200px;margin:18px auto;padding:0 20px;">
+      <div class="muted">Observação: Recomendações exibidas são simulações geradas localmente para prototipagem. O sistema real deve obedecer a governança de dados e validação clínica.</div>
+    </footer>
+  </div>
+
+  <!-- Toasts container -->
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script>
+    lucide.createIcons();
+
+    /* ---------- Demo Data ---------- */
+    const alerts = [
+      { level:"crit", title:"Sobrecarga no turno noturno - UTI", detail:"Média de carga > 120% em 3 últimos dias", time:"há 2h" },
+      { level:"warn", title:"Ausência de técnico sênior agendada", detail:"Falta confirmada para 2/6 no turno das 20h", time:"ontem" },
+      { level:"info", title:"Dados de smartwatch incompletos", detail:"Perda de 14% dos registros nas últimas 24h", time:"30 min" }
+    ];
+
+    const suggestions = [
+      { id:1, title:"Adicionar Tec. com experiência em procedimentos invasivos", reason:"Reduz risco de eventos críticos; aumenta cobertura técnica em 15%" },
+      { id:2, title:"Reforçar liderança sênior no turno noturno", reason:"Melhora coordenação e reduz conflitos potenciais" },
+      { id:3, title:"Treinamento VR: Simulação de código de emergência", reason:"Aumenta taxa de resposta e coordenação interprofissional" }
+    ];
+
+    const trainings = [
+      { id:"vr1", title:"VR — Simulação de Código Azul (equipes interdisc.)", duration:"2h", impact:"Alto" },
+      { id:"vr2", title:"AR — Treino de Procedimentos Invasivos", duration:"1.5h", impact:"Médio-Alto" },
+      { id:"vr3", title:"VR — Comunicação e Handovers em Crise", duration:"1h", impact:"Médio" }
+    ];
+
+    /* ---------- DOM Rendering ---------- */
+    function renderAlerts(){
+      const c = document.getElementById('alertsContainer');
+      c.innerHTML = "";
+      alerts.forEach(a=>{
+        const div = document.createElement('div');
+        div.className = `alert ${a.level}`;
+        div.innerHTML = `<div style="flex:1">
+            <strong>${a.title}</strong>
+            <div class="muted" style="margin-top:6px">${a.detail}</div>
+          </div>
+          <div style="text-align:right;font-size:13px">${a.time}<div style="margin-top:8px"><button class="btn small" onclick="ackAlert('${a.title}')"><i data-lucide="check"></i>Confirmar</button></div></div>`;
+        c.appendChild(div);
+      });
+      lucide.createIcons(); // redraw icons for newly injected nodes
+    }
+
+    function renderSuggestions(){
+      const c = document.getElementById('suggestionsList');
+      c.innerHTML = "";
+      suggestions.forEach(s=>{
+        const row = document.createElement('div');
+        row.className = "suggestion";
+        row.innerHTML = `<div>
+            <div style="font-weight:700">${s.title}</div>
+            <div class="meta">${s.reason}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+            <div class="pill">Impacto estimado: médio</div>
+            <div><button class="btn small primary" onclick="applySuggestion(${s.id})"><i data-lucide="check-circle"></i> Aplicar</button></div>
+          </div>`;
+        c.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function renderTrainings(){
+      const c = document.getElementById('trainingList');
+      c.innerHTML = "";
+      trainings.forEach(t=>{
+        const el = document.createElement('div');
+        el.className = "suggestion";
+        el.innerHTML = `<div>
+            <div style="font-weight:700">${t.title}</div>
+            <div class="meta">${t.duration} • Impacto: ${t.impact}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+            <button class="btn small ghost" onclick="previewTraining('${t.id}')"><i data-lucide="eye"></i> Visualizar</button>
+            <button class="btn small primary" onclick="applyTraining('${t.id}')"><i data-lucide="play-circle"></i> Iniciar piloto</button>
+          </div>`;
+        c.appendChild(el);
+      });
+      lucide.createIcons();
+    }
+
+    renderAlerts();
+    renderSuggestions();
+    renderTrainings();
+
+    /* ---------- Interactions ---------- */
+    function ackAlert(title){
+      showToast("Alerta reconhecido: " + title);
+      // Demo: remove alert from list
+      const idx = alerts.findIndex(a=>a.title===title);
+      if(idx>-1){ alerts.splice(idx,1); renderAlerts(); }
+    }
+
+    function applySuggestion(id){
+      const s = suggestions.find(x=>x.id===id);
+      showToast("Sugestão aplicada: " + s.title);
+      // For prototyping, push applied suggestion to trainings or reminders
+      trainings.unshift({ id:"auto_"+id, title:s.title, duration:"1h", impact:"Médio" });
+      renderTrainings();
+    }
+
+    function previewTraining(id){
+      const t = trainings.find(x=>x.id===id);
+      if(!t) return;
+      alert(`Preview do treinamento:\n\n${t.title}\nDuração: ${t.duration}\nImpacto estimado: ${t.impact}`);
+    }
+
+    function applyTraining(id){
+      showToast("Sessão piloto iniciada: " + id);
+    }
+
+    // Assistant (reminders)
+    const reminders = [];
+    document.getElementById('setReminderBtn').addEventListener('click',()=>{
+      const text = document.getElementById('reminderText').value.trim();
+      const when = document.getElementById('reminderWhen').value;
+      if(!text || !when){ showToast("Preencha texto e data/hora do lembrete"); return; }
+      reminders.push({ text, when });
+      renderReminders();
+      showToast("Lembrete agendado: " + text);
+      document.getElementById('reminderText').value = "";
+      document.getElementById('reminderWhen').value = "";
+    });
+
+    function renderReminders(){
+      const c = document.getElementById('remindersList');
+      if(reminders.length===0){ c.innerText="Nenhum lembrete agendado"; return; }
+      c.innerHTML = "";
+      reminders.forEach((r, i)=>{
+        const d = document.createElement('div');
+        d.style.marginTop = "8px";
+        d.innerHTML = `<div style="font-weight:600">${r.text}</div><div class="muted">${new Date(r.when).toLocaleString()}</div><div style="margin-top:6px"><button class="btn small ghost" onclick="removeReminder(${i})"><i data-lucide="trash-2"></i> Remover</button></div>`;
+        c.appendChild(d);
+      });
+      lucide.createIcons();
+    }
+    function removeReminder(i){ reminders.splice(i,1); renderReminders(); showToast("Lembrete removido"); }
+
+    // Apply top suggestion button
+    document.getElementById('applyTopSuggestion').addEventListener('click', ()=>{
+      if(suggestions.length>0) applySuggestion(suggestions[0].id);
+      else showToast("Nenhuma sugestão disponível");
+    });
+
+    document.getElementById('exploreAlternatives').addEventListener('click', ()=>{
+      showToast("Gerando 3 alternativas... (simulado)");
+      // simulate alternatives
+      setTimeout(()=> {
+        suggestions.push({ id:99, title:"Realocar enfermeiro sênior para turno crítico", reason:"Melhora cobertura de liderança em emergências" });
+        renderSuggestions();
+      }, 900);
+    });
+
+    document.getElementById('bookTraining').addEventListener('click', ()=> {
+      showToast("Sessão piloto solicitada. Coordenador será notificado.");
+    });
+
+    // Report generation (Chart.js)
+    let reportChart = null;
+    document.getElementById('generateReport').addEventListener('click', ()=>{
+      const scenario = document.getElementById('scenarioSelect').value;
+      generateReport(scenario);
+    });
+
+    function generateReport(scenario){
+      // Fake IA logic to create strengths/weaknesses
+      let labels = ["Comunicação","Técnica Clínica","Empatia","Coordenação","Procedimentos Invasivos"];
+      let strengths = [], weaknesses = [];
+      if(scenario==="uti"){
+        strengths = [60, 80, 50, 55, 45];
+        weaknesses = [40, 20, 50, 45, 55];
+      } else if(scenario==="pa"){
+        strengths = [55, 60, 45, 50, 35];
+        weaknesses = [45, 40, 55, 50, 65];
+      } else {
+        strengths = [70, 50, 65, 60, 40];
+        weaknesses = [30, 50, 35, 40, 60];
+      }
+      renderReportChart(labels, strengths, weaknesses);
+      // Summary text (IA-style)
+      const summary = analyzeSummary(labels, strengths, weaknesses, scenario);
+      document.getElementById('reportSummary').innerText = summary;
+      showToast("Relatório gerado para cenário: " + scenario.toUpperCase());
+    }
+
+    function renderReportChart(labels, strengths, weaknesses){
+      const ctx = document.getElementById('reportChart').getContext('2d');
+      if(reportChart) reportChart.destroy();
+      reportChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets:[
+            { label:'Pontos Fortes (%)', data: strengths, backgroundColor:'rgba(34,197,94,0.8)' },
+            { label:'Pontos Fracos (%)', data: weaknesses, backgroundColor:'rgba(239,68,68,0.85)' }
+          ]
+        },
+        options:{
+          responsive:true,
+          scales: {
+            y: { beginAtZero:true, max:100 }
+          }
+        }
+      });
+      // legend
+      const legend = document.getElementById('reportLegend');
+      legend.innerHTML = `<div class="legend-item"><span style="width:12px;height:12px;background:rgba(34,197,94,0.8);display:inline-block;border-radius:3px"></span> Pontos Fortes</div>
+                          <div class="legend-item"><span style="width:12px;height:12px;background:rgba(239,68,68,0.85);display:inline-block;border-radius:3px"></span> Pontos Fracos</div>`;
+    }
+
+    function analyzeSummary(labels, strengths, weaknesses, scenario){
+      // small heuristic to produce natural language summary
+      const topStrengthIdx = strengths.indexOf(Math.max(...strengths));
+      const topWeakIdx = weaknesses.indexOf(Math.max(...weaknesses));
+      return `Insight: Maior ponto forte detectado em "${labels[topStrengthIdx]}" (${strengths[topStrengthIdx]}%). Principal fragilidade em "${labels[topWeakIdx]}" (${weaknesses[topWeakIdx]}%). Recomenda-se: 1) Treinamento imersivo focado em "${labels[topWeakIdx]}" (VR/AR); 2) Mentoria com profissional sênior; 3) Agendamento de sessão de simulação em ambiente controlado.`;
+    }
+
+    // Export PDF stub (for real app use server-side or jsPDF)
+    document.getElementById('downloadReport').addEventListener('click', ()=>{
+      showToast("Exportar PDF (simulado). Implemente backend para PDF real.");
+    });
+
+    /* Toast helper */
+    function showToast(message, duration=3000){
+      const wrap = document.getElementById('toasts');
+      const t = document.createElement('div'); t.className='toast';
+      t.innerHTML = `<div style="font-weight:700">${message}</div>`;
+      wrap.appendChild(t);
+      setTimeout(()=> {
+        t.style.opacity = '0'; t.style.transform = 'translateY(6px)';
+        setTimeout(()=> t.remove(), 400);
+      }, duration);
+    }
+
+    // initial demo report
+    generateReport('uti');
+
+  </script>
+</body>
+</html>

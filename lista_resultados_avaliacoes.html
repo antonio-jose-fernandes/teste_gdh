@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliações dos Profissionais - GDH</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      display: flex;
+    }
+
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    .container {
+      flex: 1;
+      padding: 40px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+
+    th {
+      background: #6479f2;
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #f3f4ff;
+    }
+
+    .avaliacao {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.9rem;
+    }
+
+    .nota {
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 12px;
+      color: white;
+      font-size: 0.8rem;
+    }
+
+    .bg-verde { background-color: #16a34a; }
+    .bg-amarelo { background-color: #f59e0b; }
+    .bg-vermelho { background-color: #dc2626; }
+
+    .btn-view {
+  background-color: #6479f2;
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: 0.3s;
+  margin-left: auto; /* ✅ empurra o botão para a direita */
+}
+
+    .btn-view:hover {
+      background-color: #4f63e6;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 p-8">
+
+  <div class="flex min-h-screen">
+    <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+      style="border:none; overflow:hidden; scrollbar-width: none; margin:32px;"
+      scrolling="no"
+    ></iframe>
+  </div>
+
+  <div class="container">
+    <h2 class="mb-4">Avaliações dos Profissionais</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Cargo</th>
+          <th>Setor</th>
+         
+          <th>Últimas Avaliações</th>
+           <th>Importação</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <br>
+     <a href="coleta_dados.html" class="voltar-btn">← Voltar</a>
+  </div>
+
+  <script>
+    // Garante que existam profissionais no localStorage
+    const exemplosIniciais = [
+      { nome: "Dra. Ana Silva", cargo: "Médico Emergencista", equipe: "Emergência", sensor: "ID-SENSOR-001" },
+      { nome: "Dr. João Souza", cargo: "Cirurgião do Trauma", equipe: "Centro Cirúrgico", sensor: "ID-SENSOR-002" },
+      { nome: "Enf. Maria Costa", cargo: "Enfermeira de Emergência", equipe: "UTI", sensor: "ID-SENSOR-003" },
+      { nome: "Tec. Enf. Carlos Lima", cargo: "Técnico de Enfermagem", equipe: "Reabilitação", sensor: "ID-SENSOR-004" }
+    ];
+
+    if (!localStorage.getItem("profissionais")) {
+      localStorage.setItem("profissionais", JSON.stringify(exemplosIniciais));
+    }
+
+    // Simula avaliações recentes para cada profissional
+    function gerarAvaliacoes() {
+      const criterios = ["Colaboração","Competências Técnicas", "Empatia", "Liderança",  "Trabalho em equipe"];
+      const avaliacoes = {};
+      
+      const profissionais = JSON.parse(localStorage.getItem("profissionais")) || [];
+
+      profissionais.forEach(prof => {
+        avaliacoes[prof.nome] = criterios.map(c => {
+          const nota = Math.floor(Math.random() * 5) + 1; // 1 a 5
+          return { criterio: c, nota };
+        });
+      });
+
+      localStorage.setItem("avaliacoes", JSON.stringify(avaliacoes));
+    }
+
+    // Função para renderizar a tabela
+    function carregarAvaliacoes() {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+
+      const profissionais = JSON.parse(localStorage.getItem("profissionais")) || [];
+      const avaliacoes = JSON.parse(localStorage.getItem("avaliacoes")) || {};
+
+      profissionais.forEach(prof => {
+        const avals = avaliacoes[prof.nome] || [];
+        let avalHTML = avals.map(a => {
+          let cor = a.nota >= 4 ? "bg-verde" : a.nota === 3 ? "bg-amarelo" : "bg-vermelho";
+          return `<div class="avaliacao">
+                    <span>${a.criterio}: <span class="badge ${cor}">${a.nota}</span></span>
+                  </div>`;
+        }).join("");
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${prof.nome}</td>
+          <td>${prof.cargo}</td>
+          <td>${prof.equipe}</td>         
+          <td>${avalHTML}</td>
+           <td> <button class="btn-view" >
+          <i class="bi bi-arrow-down"></i> Importar Dados
+        </button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Gera avaliações se não existirem
+    if (!localStorage.getItem("avaliacoes")) {
+      gerarAvaliacoes();
+    }
+
+    carregarAvaliacoes();
+  </script>
+</body>
+</html>

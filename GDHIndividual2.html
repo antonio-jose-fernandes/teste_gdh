@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análise Individual Completa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+   
+
+     body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex;
+    }
+
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 p-8">
+
+  <div class="flex min-h-screen">
+   <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+     style="border:none; overflow:hidden; scrollbar-width: none;"
+  scrolling="no"
+    ></iframe>
+</div>
+
+  <div class="flex-1 flex flex-col gap-6 p-8 overflow-y-auto">
+      <!-- Título -->
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+      <i data-lucide="bar-chart-3" class="w-6 h-6 text-blue-700"></i>
+      Análise Individual Completa
+    </h1>
+    <p class="text-gray-700 mt-1 font-medium">
+      Dr. João Souza <span class="text-gray-500 text-sm">(Cirurgião de Trauma Pleno)</span>
+    </p>
+  </div>
+
+  <hr class="border-gray-300 mb-6">
+
+  <!-- Risco de Burnout -->
+  <div class="bg-white-100 border border-gray-300 rounded-xl p-4 mb-6">
+    <div class="flex items-center gap-2 mb-1">
+      <i data-lucide="thermometer" class="w-5 h-5 text-black-600"></i>
+      <span class="font-semibold text-black-700">Risco de Burnout Individual</span>
+      <span class="ml-auto text-2xl font-bold text-red-700">88%</span>
+    </div>
+    <p class="text-red-700 text-sm font-medium">Risco Crítico. Acompanhamento urgente.</p>
+  </div>
+
+  <!-- Três Blocos principais -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <!-- Sobrecarga de Trabalho -->
+    <div class="bg-white border border-black-200 rounded-xl p-4 shadow-sm">
+      <h2 class="font-semibold text-black-900 flex items-center gap-2 mb-2">
+        <i data-lucide="activity" class="w-5 h-5 text-black-600"></i>
+        Sobrecarga de Trabalho
+      </h2>
+      <p class="text-sm text-gray-700"><strong>Horas Semanais:</strong> 65h</p>
+      <p class="text-sm text-gray-700"><strong>Tempo de Foco Contínuo:</strong></p>
+      <p class="text-sm text-gray-700"><strong>Interrupções/h:</strong> <span class="text-red-600">15.0 (15%)</span></p>
+      <div class="bg-red-50 border border-red-200 rounded-lg p-2 mt-3 text-xs text-red-800">
+        Carga horária semanal <strong>crítica</strong> (65h). O tempo de foco é 15%; risco de <strong>"erro cirúrgico"</strong> na próxima escala.
+      </div>
+    </div>
+
+    <!-- Padrões de Colaboração -->
+    <div class="bg-white border border-black-200 rounded-xl p-4 shadow-sm">
+      <h2 class="font-semibold text-black-800 flex items-center gap-2 mb-2">
+        <i data-lucide="users" class="w-5 h-5 text-black-600"></i>
+        Padrões de Colaboração
+      </h2>
+      <p class="text-sm text-gray-700"><strong>Centralidade na Rede:</strong> <span class="text-red-600">90%</span></p>
+      <p class="text-sm text-gray-700"><strong>Índice de Autonomia (1-Dependência):</strong> 95%</p>
+      <p class="text-sm text-gray-700"><strong>Contatos Comuns na Equipe:</strong> 3</p>
+      <div class="bg-red-50 border border-red-200 rounded-lg p-2 mt-3 text-xs text-red-800">
+        Centralidade na rede (90%) indica que <strong>Dr. Souza é um gargalo</strong> para consultas críticas. Necessita delegar e balancear a carga.
+      </div>
+    </div>
+
+    <!-- Lacunas de Competências -->
+    <div class="bg-white border border-black-200 rounded-xl p-4 shadow-sm">
+      <h2 class="font-semibold text-black-800 flex items-center gap-2 mb-2">
+        <i data-lucide="book-open" class="w-5 h-5 text-black-600"></i>
+        Lacunas de Competências
+      </h2>
+
+      <div class="flex justify-between text-sm text-gray-700 mb-1">
+        <span>Protocolos de Infecção Hospitalar (Atualizados)</span>
+        <span class="text-red-600 font-medium">Gap: 2 (ALTA)</span>
+      </div>
+
+      <div class="flex justify-between text-sm text-gray-700 mb-1">
+        <span>Comunicação de Más Notícias (Empatia)</span>
+        <span class="text-yellow-600 font-medium">Gap: 1 (MÉDIA)</span>
+      </div>
+
+      <div class="flex justify-between text-sm text-gray-700">
+        <span>Uso de Novo Equipamento de Monitoramento</span>
+        <span class="text-red-600 font-medium">Gap: 3 (ALTA)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Métricas Físicas e Cognitivas -->
+  <div class="mb-4">
+    <h3 class="font-semibold text-gray-900 text-lg flex items-center gap-2">
+      <i data-lucide="zap" class="w-5 h-5 text-gray-800"></i>
+      Métricas Físicas e Cognitivas (Saúde)
+    </h3>
+  </div>
+
+  <!-- Cards das métricas -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white rounded-xl border border-black-200 p-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h4 class="flex items-center gap-2 font-medium text-black-700">
+          <i data-lucide="brain" class="w-5 h-5 text-black-700"></i>
+          Tempo de Reação (Decisão Clínica)
+        </h4>
+        <i data-lucide="trending-down" class="w-4 h-4 text-black-600"></i>
+      </div>
+      <p class="text-2xl font-bold text-black-800 mt-2">65 <span class="text-sm font-normal">ms</span></p>
+    </div>
+
+    <div class="bg-white rounded-xl border border-black-200 p-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h4 class="flex items-center gap-2 font-medium text-black-700">
+          <i data-lucide="sun" class="w-5 h-5 text-black-600"></i>
+          Horas de Sono Médias (últimos 7d)
+        </h4>
+        <i data-lucide="trending-down" class="w-4 h-4 text-black-500"></i>
+      </div>
+      <p class="text-2xl font-bold text-gray-800 mt-2">4.5 <span class="text-sm font-normal">h</span></p>
+    </div>
+
+    <div class="bg-white rounded-xl border border-black-200 p-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h4 class="flex items-center gap-2 font-medium text-black-700">
+          <i data-lucide="heart-pulse" class="w-5 h-5 text-black-600"></i>
+          Carga Alostática Diária
+        </h4>
+        <i data-lucide="trending-up" class="w-4 h-4 text-black-500"></i>
+      </div>
+      <p class="text-2xl font-bold text-gray-800 mt-2">95 <span class="text-sm font-normal">/100</span></p>
+    </div>
+
+    <div class="bg-white rounded-xl border border-black-200 p-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h4 class="flex items-center gap-2 font-medium text-black-700">
+          <i data-lucide="activity-square" class="w-5 h-5 text-black-600"></i>
+          Fadiga Musculoesquelética
+        </h4>
+        <i data-lucide="trending-up" class="w-4 h-4 text-black-500"></i>
+      </div>
+      <p class="text-2xl font-bold text-gray-800 mt-2">70 <span class="text-sm font-normal">%</span></p>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Novo Fluxo de Trabalho</title>
+    <style>
+        :root {
+            /* Cores baseadas na imagem */
+            --cor-primaria: #007bff; /* Azul para o botão */
+            --cor-texto-principal: #333;
+            --cor-texto-secundario: #6c757d;
+            --cor-fundo-card: #fff;
+            --cor-borda-card: #ddd;
+            --cor-fundo-pagina: #f8f9fa;
+            --cor-icones: #4a90e2; /* Azul claro para os ícones */
+            --cor-borda-foco: #80bdff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background-color: var(--cor-fundo-pagina);
+            color: var(--cor-texto-principal);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff; /* Fundo principal */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+        }
+
+        /* --- Formulário --- */
+
+        .section-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .subsection-header {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+
+        .help-text {
+            color: var(--cor-texto-secundario);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--cor-borda-card);
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box; /* Garante que padding e border não aumentem a largura total */
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+        .form-control:focus {
+            border-color: var(--cor-borda-foco);
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-action {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--cor-primaria);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.15s ease-in-out;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        /* --- Cards de Cenários --- */
+        
+        .scenarios-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .cards-grid {
+            display: grid;
+            /* 4 colunas com espaçamento flexível e mínimo de 250px */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--cor-fundo-card);
+            border: 1px solid var(--cor-borda-card);
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: box-shadow 0.3s ease;
+            height: 100%; /* Garante que todos os cards tenham a mesma altura */
+            box-sizing: border-box;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #e6f7ff; /* Fundo do ícone */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            border: 1px solid #cceeff;
+        }
+
+        /* Estilização Simples dos Ícones (Substitui imagens/SVGs) */
+        .icon-utineo::before { content: '❤️'; font-size: 30px; }
+        .icon-escala::before { content: '🧑‍🤝‍🧑'; font-size: 30px; }
+        .icon-emergencia::before { content: '🚨'; font-size: 30px; }
+        .icon-cirurgia::before { content: '🩺'; font-size: 30px; }
+        .icon-clinica::before { content: '➕'; font-size: 30px; }
+        .icon-reabilitacao::before { content: '⚙️'; font-size: 30px; }
+        .icon-saudemental::before { content: '🧠'; font-size: 30px; }
+        .icon-leitos::before { content: '🛏️'; font-size: 30px; }
+        
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--cor-primaria);
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            color: var(--cor-texto-secundario);
+            flex-grow: 1; /* Permite que a descrição ocupe o espaço extra */
+            margin-bottom: 15px;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--cor-primaria);
+            padding: 8px 15px;
+            border: 1px solid var(--cor-primaria);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--cor-primaria);
+            color: white;
+        }
+        
+        /* Rodapé "Made with" */
+        .footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            text-align: left;
+            font-size: 0.8rem;
+            color: var(--cor-texto-secundario);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 class="section-header">Criar Novo Fluxo de Trabalho</h1>
+    </header>
+    
+    <section>
+        <h2 class="subsection-header">Detalhes do Fluxo</h2>
+        <p class="help-text">Defina os parâmetros básicos para o seu novo fluxo de trabalho.</p>
+
+        <div class="form-group">
+            <label for="nome-fluxo">Nome do Fluxo</label>
+            <input type="text" id="nome-fluxo" class="form-control" placeholder="Ex: Fluxo de Admissão de Pacientes">
+        </div>
+
+        <div class="form-group">
+            <label for="objetivo-simulacao">Objetivo da Simulação</label>
+            <textarea id="objetivo-simulacao" class="form-control" placeholder="Descreva o propósito principal deste fluxo de simulação..."></textarea>
+        </div>
+
+        <div class="form-action">
+            <button class="btn-primary">Criar Fluxo</button>
+        </div>
+    </section>
+
+    <hr>
+    
+    <section>
+        <h2 class="scenarios-title">Cenários Disponíveis</h2>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon icon-utineo"></div>
+                <h3 class="card-title">UTI Neonatal</h3>
+                <p class="card-description">Otimização de equipe para unidades de terapia intensiva neonatal, focada em cuidados especializados.</p>
+                <button class="btn-secondary">Selecionar</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-escala"></div>
+                <h3 class="card-title">Escala Reduzida</h3>
+                <p class="card-description">Gestão eficiente de equipe em cenários de recursos humanos limitados ou plantões noturnos.</p>
+                <button class="btn-secondary">Selecionar</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-emergencia"></div>
+                <h3 class="card-title">Emergência Pediátrica</h3>
+                <p class="card-description">Simulação de resposta rápida em situações de emergência pediátrica, com foco em coordenação.</p>
+                <button class="btn-secondary">Selecionar</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-cirurgia"></div>
+                <h3 class="card-title">Cirurgia de Rotina</h3>
+                <p class="card-description">Planejamento de equipe para cirurgias eletivas, otimizando o fluxo cirúrgico e a alocação de recursos.</p>
+                <button class="btn-secondary">Selecionar</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-clinica"></div>
+                <h3 class="card-title">Clínica Geral</h3>
+                <p class="card-description">Organização de equipes para clínicas de atendimento primário, visando otimizar a agenda e o atendimento ao paciente.</p>
+                <button class="btn-secondary">Selecionar</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-reabilitacao"></div>
+                <h3 class="card-title">Reabilitação Pós-Cirúrgica</h3>
+                <p class="card-description">Composição de equipes multidisciplinares para a recuperação de pacientes em pós-operatório.</p>
+                <button class="btn-secondary">Selecionar</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-saudemental"></div>
+                <h3 class="card-title">Saúde Mental Ambulatorial</h3>
+                <p class="card-description">Desenvolvimento de fluxos para atendimento em saúde mental, garantindo suporte contínuo e personalizado.</p>
+                <button class="btn-secondary">Selecionar</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-leitos"></div>
+                <h3 class="card-title">Gerenciamento de Leitos</h3>
+                <p class="card-description">Otimização da alocação de leitos hospitalares e gestão de alta/internação.</p>
+                <button class="btn-secondary">Selecionar</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="footer">
+    Made with Visilly
+</div>
+
+</body>
+</html>

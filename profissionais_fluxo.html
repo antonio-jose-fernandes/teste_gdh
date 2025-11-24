@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profissionais do Cenário</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex; /* mantém layout com menu lateral */
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* MENU LATERAL */
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      padding: 30px 40px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .remove-btn {
+     background: #e11d48;
+      color: white;
+      text-decoration: none;
+    }
+
+    
+
+    .add-section {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .add-section input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .add-section button {
+      background-color: #4f46e5;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .add-section button:hover {
+      background-color: #4338ca;
+    }
+
+    .voltar-btn {
+      display: block;
+      margin: 30px auto 0;
+      text-decoration: none;
+      color: #4f46e5;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .voltar-btn:hover {
+      text-decoration: underline;
+    }
+
+     button {
+      background-color: #4f46e5;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #4338ca;
+    }
+
+ .container {
+  position: relative; /* importante para o botão se posicionar dentro do container */
+  width: 100%;
+  max-width: 800px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  padding: 30px 40px;
+}
+
+#simularBtn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background-color: #4f46e5;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+#simularBtn:hover {
+  background-color: #4338ca;
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- MENU LATERAL -->
+  <iframe 
+    src="menu.html"
+    scrolling="no"
+    style="border:none; overflow:hidden; margin:32px;"
+  ></iframe>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div class="main-content">
+    <div class="container">
+      <h2 id="tituloCenario">Profissionais</h2>
+
+      <ul id="listaProfissionais"></ul>
+
+      <div class="add-section">
+        <input type="text" id="novoProfissional" placeholder="Adicionar novo profissional..." />
+        <button id="adicionarBtn">Adicionar</button>
+      </div>
+<form action="profissionais_fluxo_formar_equipe.html">
+      <div class="btn-container">
+        <button id="simularBtn">Formar Fluxo de Trabalho</button>
+      </div>
+      </form>
+
+      <a href="fluxo.html" class="voltar-btn">← Voltar</a>
+    </div>
+  </div>
+
+  <script>
+    // Pega o parâmetro da URL (ex: ?cenario=Atendimento%20de%20Emerg%C3%AAncia)
+    const params = new URLSearchParams(window.location.search);
+    const cenario = params.get("cenario");
+
+    const titulo = document.getElementById("tituloCenario");
+    const lista = document.getElementById("listaProfissionais");
+
+    // Define os profissionais iniciais por cenário
+    const profissionaisPorCenario = {
+      "Atendimento de Emergência": [
+        "Médico emergencista",
+        "Cirurgião do trauma",
+        "Enfermeiro de emergência",
+        "Técnico de enfermagem"       
+      ],
+      "Cirurgia Eletiva": [
+        "Cirurgião geral",
+        "Anestesiologista",
+        "Instrumentador cirúrgico",
+        "Enfermeiro de centro cirúrgico"
+      ],
+      "Consulta Ambulatorial": [
+        "Médico clínico geral",
+        "Enfermeiro",
+        "Técnico de enfermagem",
+        "Recepcionista"
+      ],
+      "Gerenciamento de Leitos": [
+        "Coordenador de enfermagem",
+        "Assistente administrativo",
+        "Médico responsável técnico"
+      ],
+      "Telemedicina": [
+        "Médico teleconsultor",
+        "Técnico de TI",
+        "Enfermeiro de apoio",
+        "Atendente remoto"
+      ],
+      "Reabilitação Pós-operatória": [
+        "Fisioterapeuta",
+        "Enfermeiro",
+        "Nutricionista",
+        "Psicólogo"
+      ]
+    };
+
+    // Mostra o título do cenário
+    titulo.textContent = `Profissionais - ${cenario}`;
+
+    // Carrega os profissionais do cenário (ou lista vazia se não existir)
+    let profissionais = profissionaisPorCenario[cenario] ? [...profissionaisPorCenario[cenario]] : [];
+
+    // Função para atualizar a lista na tela
+    function renderLista() {
+      lista.innerHTML = "";
+      profissionais.forEach((prof, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          ${prof}
+          <button class="remove-btn" data-index="${index}">Excluir</button>
+        `;
+        lista.appendChild(li);
+      });
+    }
+
+    // Inicializa a lista
+    renderLista();
+
+    // Adicionar profissional
+    document.getElementById("adicionarBtn").addEventListener("click", () => {
+      const input = document.getElementById("novoProfissional");
+      const novo = input.value.trim();
+      if (novo) {
+        profissionais.push(novo);
+        input.value = "";
+        renderLista();
+      }
+    });
+
+    // Remover profissional
+    lista.addEventListener("click", (e) => {
+      if (e.target.classList.contains("remove-btn")) {
+        const index = e.target.dataset.index;
+        profissionais.splice(index, 1);
+        renderLista();
+      }
+    });
+  </script>
+</body>
+</html>

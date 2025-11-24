@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Visão Geral da Coleta de Dados</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      
+
+        h1 {
+            font-size: 24px;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    iframe {
+      width: 240px;
+      height: 100vh;
+      border: none;
+      flex-shrink: 0;
+    }
+
+ body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+
+
+
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 300px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin: 0;
+            color: #222;
+            flex: 1;
+        }
+ 
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .status.ativo { color: #2c7be5; }
+        .status.pendente { color: #f0ad4e; }
+        .status.erro { color: #d9534f; }
+
+        .progress-bar-container {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            height: 8px;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #2c7be5;
+            border-radius: 5px;
+        }
+
+        .toggle {
+            width: 40px;
+            height: 20px;
+            background: #ccc;
+            border-radius: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .toggle::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: 0.3s;
+        }
+
+        .toggle.active {
+            background: #2c7be5;
+        }
+
+        .toggle.active::after {
+            left: 22px;
+        }
+
+        .percent {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            color: #2c7be5;
+        }
+
+          a {
+  text-decoration: none; /* remove o sublinhado */
+}
+    </style>
+</head>
+<body>
+
+    <!-- Menu lateral -->
+    <iframe 
+      src="menu.html"
+      class="w-60 h-screen border-r"
+     style="border:none; overflow:hidden; scrollbar-width: none; margin:32px;"  scrolling="no"
+    ></iframe>
+      <div class="flex-1 p-8 overflow-y-auto">
+
+<div class="main-content">
+    <div class="container">
+<br>
+   <div class="form-group">
+    <h1>
+        <i data-lucide="database" class="icon"></i>
+        Visão Geral da Coleta de Dados
+    </h1>
+
+    <!-- Menu lateral -->
+
+  
+    <div class="dashboard">
+
+        <div class="card" title="o GDH se conecta a uma rede de sensores de localização distribuída estrategicamente nas dependências hospitalares. Essa rede pode empregar tecnologias como beacons Bluetooth[1], etiquetas RFID, monitoramento Wi-Fi e sistemas de localização ultra-wideband (UWB)[2], que oferecem maior precisão em áreas críticas, como unidades de emergência.
+Esses sensores detectam a presença de dispositivos associados a profissionais, equipamentos ou insumos e enviam as informações a um sistema intermediário de localização indoor. Esse middleware processa os dados brutos e os traduz em coordenadas espaciais ou setores do hospital, que são posteriormente integrados ao GDH por meio de uma API.">
+            <a href="lista_integracao_rede.html"> 
+            <div class="card-header">
+                <i data-lucide="wifi" class="icon"></i>
+                <h3>Integração da Rede de Sensores</h3>
+                <div class="toggle active"></div>
+            </div>
+            <div class="status ativo"><i data-lucide="check-circle" class="icon"></i>Status: Ativo</div>
+            <div class="progress-bar-container"><div class="progress-bar" style="width: 85%;"></div></div>
+            <div class="percent">85% Concluído</div>
+            </a>
+        </div>
+
+        <div class="card" title="Ao mesmo tempo, a integração com o prontuário eletrônico amplia o potencial analítico do sistema, permitindo cruzar dados clínicos e operacionais, como volume de atendimentos, tipo de procedimento e complexidade dos casos, com indicadores humanos e comportamentais. Essa associação cria uma base de evidências que permite compreender, por exemplo, o impacto da sobrecarga assistencial sobre o bem-estar e o desempenho da equipe, subsidiando ajustes organizacionais mais precisos e orientados por dados.">
+             <a href="lista_conexao_ehr.html"> 
+            <div class="card-header">
+                <i data-lucide="server" class="icon"></i>
+                <h3>Conexão com Sistemas EHR</h3>
+                <div class="toggle active"></div>
+            </div>
+            <div class="status ativo"><i data-lucide="check-circle" class="icon"></i>Status: Ativo</div>
+            <div class="progress-bar-container"><div class="progress-bar" style="width: 95%;"></div></div>
+            <div class="percent">95% Concluído</div>
+             </a>
+        </div>
+
+        <div class="card" title="A avaliação 360 graus é integrada a esse processo como instrumento-chave para a obtenção de uma leitura mais ampla e precisa do desempenho individual e coletivo. Essa ferramenta considera diferentes fontes de percepção (colegas, subordinados, gestores e o próprio avaliado), possibilitando comparar percepções e identificar discrepâncias relevantes entre a autoimagem profissional e a avaliação externa. O GDH processa esses dados para elaborar diagnósticos comportamentais e gerar planos de desenvolvimento personalizados.
+">
+              <a href="lista_resultados_avaliacoes.html"> 
+            <div class="card-header">
+                <i data-lucide="clipboard-list" class="icon"></i>
+                <h3>Resultados da Avaliação 360º</h3>
+                <div class="toggle"></div>
+            </div>
+            <div class="status pendente"><i data-lucide="clock" class="icon"></i>Status: Pendente</div>
+            <div class="progress-bar-container"><div class="progress-bar" style="width: 30%; background:#f0ad4e;"></div></div>
+            <div class="percent">30% Concluído</div>
+            </a>
+        </div>
+
+        <div class="card" title=" Os dispositivos vestíveis, especialmente os smartwatches, representam outro componente essencial da coleta de dados do GDH. Esses equipamentos monitoram continuamente parâmetros fisiológicos como frequência cardíaca, variabilidade da frequência cardíaca (HRV), níveis de atividade física, qualidade do sono e indicadores de estresse. A variabilidade da frequência cardíaca, em particular, constitui um marcador sensível do equilíbrio, permitindo identificar estados de estresse fisiológico e fadiga acumulada. Valores persistentemente baixos de HRV são interpretados pelo GDH como sinais de sobrecarga, o que pode acionar alertas preventivos e recomendações de descanso ou realocação. Os dados captados pelos dispositivos são transmitidos ao aplicativo do GDH instalado no celular do profissional e, posteriormente, sincronizados com a plataforma central por meio da nuvem.">               
+              <a href="lista_integracao_rede.html"> 
+            <div class="card-header">
+                <i data-lucide="activity" class="icon"></i>
+                <h3>Dados de Dispositivos Vestíveis</h3>
+                <div class="toggle active"></div>
+            </div>
+            <div class="status ativo"><i data-lucide="check-circle" class="icon"></i>Status: Ativo</div>
+            <div class="progress-bar-container"><div class="progress-bar" style="width: 70%;"></div></div>
+            <div class="percent">70% Concluído</div>
+              </a>
+        </div>
+
+        <div class="card" title="A integração com sistemas de gestão da aprendizagem (Learning Management Systems – LMS) fecha o ciclo de desenvolvimento do ecossistema do GDH. A partir das análises realizadas, o sistema identifica lacunas de competências e propõe trilhas formativas personalizadas para cada profissional. O LMS, por sua vez, registra o progresso em cursos, simulações e atividades educacionais, devolvendo essas informações ao GDH, que monitora a evolução das competências e a efetividade das ações de capacitação. Essa retroalimentação transforma o GDH em um sistema ativo de desenvolvimento profissional, no qual diagnóstico, intervenção e acompanhamento formam um ciclo contínuo de aprendizagem organizacional.
+">
+             <a href="lista_resultados_registros.html"> 
+            <div class="card-header">
+                <i data-lucide="book" class="icon"></i>
+                <h3>Resultados de Registros do LMS</h3>
+                <div class="toggle"></div>
+            </div>
+            <div class="status erro"><i data-lucide="alert-triangle" class="icon"></i>Status: Erro</div>
+            <div class="progress-bar-container"><div class="progress-bar" style="width: 50%; background:#d9534f;"></div></div>
+            <div class="percent">50% Concluído</div>
+             </a>
+        </div>
+
+        <div class="card" title="Em paralelo, o feedback contínuo do supervisor é incorporado como um registro qualitativo que complementa a análise do sistema. As observações e anotações feitas pelos líderes sobre o comportamento, a postura e a evolução dos profissionais são transformadas em métricas que, quando cruzadas com dados fisiológicos e contextuais, permitem uma interpretação mais profunda sobre o estado da equipe e sua capacidade adaptativa diante das demandas do ambiente.">
+             <a href="lista_resultados_avaliacoes.html"> 
+            <div class="card-header">
+                <i data-lucide="message-square" class="icon"></i>
+                <h3>Feedback do Supervisor</h3>
+                <div class="toggle"></div>
+            </div>
+            <div class="status pendente"><i data-lucide="clock" class="icon"></i>Status: Pendente</div>
+            <div class="progress-bar-container"><div class="progress-bar" style="width: 15%; background:#f0ad4e;"></div></div>
+            <div class="percent">15% Concluído</div>
+             </a>
+        </div>
+
+     
+        <div class="card" title="As informações provenientes da escala de trabalho são utilizadas para correlacionar a carga horária e a distribuição de turnos com variáveis de desempenho e fadiga. 
+        ">
+             <a href="lista_escala_trabalho.html"> 
+            <div class="card-header">
+                <i data-lucide="calendar" class="icon"></i>
+                <h3>Escala de Trabalho</h3>
+                <div class="toggle"></div>
+            </div>
+            <div class="status pendente"><i data-lucide="clock" class="icon"></i>Status: Pendente</div>
+            <div class="progress-bar-container"><div class="progress-bar" style="width: 25%; background:#f0ad4e;"></div></div>
+            <div class="percent">25% Concluído</div>     
+             </a>       
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        document.querySelectorAll('.toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                toggle.classList.toggle('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
+

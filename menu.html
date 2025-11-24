@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Lateral</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #fff;
+      font-family: "Inter", sans-serif;
+    }
+
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background-color: #fff;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .logo {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .menu {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      color: #555;
+      text-decoration: none;
+      font-size: 15px;
+      border-radius: 8px;
+      margin: 4px 8px;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+
+    .menu-item i {
+      font-size: 18px;
+      margin-right: 12px;
+    }
+
+    .menu-item:hover {
+      background-color: #f0f4ff;
+      color: #2563eb;
+    }
+
+    .menu-item.active {
+      background-color: #f1f5f9;
+      color: #000;
+      font-weight: 600;
+      border-left: 4px solid #4f46e5;
+    }
+
+    /* Submenu */
+    .submenu {
+      display: none;
+      flex-direction: column;
+      margin-left: 30px;
+      margin-top: 4px;
+    }
+
+    .submenu a {
+      font-size: 14px;
+      padding: 8px 16px;
+      color: #666;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .submenu a:hover {
+      background-color: #eef2ff;
+      color: #1d4ed8;
+    }
+
+    .submenu a.active {
+      background-color: #e0e7ff;
+      color: #000;
+      font-weight: 600;
+      border-left: 3px solid #4f46e5;
+    }
+
+    /* Mostrar submenu quando expandido */
+    .menu-item.open + .submenu {
+      display: flex;
+    }
+  </style>
+</head>
+
+<body>
+  <div>
+      <img src="logo.png" style="width: 80%; height: 50%; margin-left: 10%;padding: 0%;">  
+    </div>
+  <div class="sidebar">
+    
+
+    <div class="menu">
+      <a href="dashboard.html" target="_parent" class="menu-item"><i class="bi bi-grid"></i>Dashboard</a>
+      <a href="fluxo.html" target="_parent" class="menu-item"><i class="bi bi-diagram-3"></i>Criar Fluxo de Trabalho</a>   
+      <a href="listar_fluxo.html" target="_parent" class="menu-item"><i class="bi bi-card-checklist"></i>Listar Fluxos de Trabalho</a>   
+
+      <!-- Modelagem com submenu -->
+      <div class="menu-item" id="modelagem-item"><i class="bi bi-badge-3d"></i>Modelagem do GDH <i class="bi bi-chevron-down" style="margin-left:auto;font-size:14px;"></i></div>
+      <div class="submenu">
+        <a href="GDHEquipe.html" target="_parent">GDH da Equipe</a>
+        <a href="GDHIndividual.html" target="_parent">GDH Individual</a>
+      </div>
+
+     
+
+     
+     
+          <a href="lista_pessoa.html" target="_parent" class="menu-item"><i class="bi bi-person-add"></i>Cadastro de Profissionais</a>
+      <!-- Modelagem com submenu -->
+         <a href="coleta_dados.html" target="_parent" class="menu-item"><i class="bi bi-database-add"></i>Coleta de Dados</a>
+
+      <div class="menu-item" id="modelagem-item"><i class="bi bi-gear"></i>Configurações <i class="bi bi-chevron-down" style="margin-left:auto;font-size:14px;"></i></div>
+      <div class="submenu">
+        <a href="" target="_parent">Perfil</a>
+        <a href="" target="_parent">Competências Técnicas</a>
+        <a href="" target="_parent">Competências Comportamentais</a>
+      </div>
+        
+
+    </div>
+  </div>
+
+  <script>
+    const items = document.querySelectorAll('.menu-item');
+    const submenuLinks = document.querySelectorAll('.submenu a');
+    const modelagemItem = document.getElementById('modelagem-item');
+
+    // alterna o submenu
+    modelagemItem.addEventListener('click', () => {
+      modelagemItem.classList.toggle('open');
+    });
+
+    // marca o item ativo e salva
+    [...items, ...submenuLinks].forEach(item => {
+      item.addEventListener('click', () => {
+        // remove 'active' de todos
+        document.querySelectorAll('.menu-item, .submenu a').forEach(i => i.classList.remove('active'));
+        // adiciona 'active' no clicado
+        item.classList.add('active');
+        // salva o link
+        localStorage.setItem('activeMenu', item.getAttribute('href'));
+      });
+    });
+
+
+
+    // restaura o item ativo
+    const activeLink = localStorage.getItem('activeMenu');
+    if (activeLink) {
+      const currentItem = document.querySelector(`.menu-item[href='${activeLink}'], .submenu a[href='${activeLink}']`);
+      if (currentItem) {
+        currentItem.classList.add('active');
+        // se for submenu, abre o grupo
+        if (currentItem.closest('.submenu')) {
+          modelagemItem.classList.add('open');
+        }
+      }
+    }
+
+    if (localStorage.length === 0) {
+      const currentItem = document.querySelector(`.menu-item[href='dashboard.html'], .submenu a[href='dashboard.html']`);
+      currentItem.classList.add('active');
+    } else {
+       localStorage.clear();
+    }
+    
+  </script>
+</body>
+</html>
